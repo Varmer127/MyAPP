@@ -11,6 +11,12 @@ final class WeeklyPlan {
     var submittedAt: Date?
     /// JSON-encoded `[TaskSnapshot]`: the complete plan exactly as it was committed.
     var snapshotData: Data?
+    /// A bet on yourself: what you treat yourself to when you keep at least `rewardThreshold` % of this week's
+    /// promises. Empty means no bet. Set while planning; once the plan is handed in it stays as it was.
+    var rewardText: String = ""
+    var rewardThreshold: Int = 80
+    /// When the user ticked off "Dopřál jsem si" for an earned reward. Nil until then.
+    var rewardClaimedAt: Date?
 
     @Relationship(deleteRule: .cascade, inverse: \TaskItem.plan)
     var tasks: [TaskItem] = []

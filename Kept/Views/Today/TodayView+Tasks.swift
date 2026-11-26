@@ -54,7 +54,7 @@ extension TodayView {
                                 let all = declined.union([suggestion.category.rawValue])
                                 withAnimation { declinedSuggestions = "\(now.daySeed):\(all.sorted().joined(separator: ","))" }
                             }
-                            .buttonStyle(SecondaryButtonStyle(textColor: Theme.textSecondary))
+                            .buttonStyle(QuietButtonStyle())
                         }
                     }
                     .card()
@@ -63,9 +63,56 @@ extension TodayView {
         }
     }
 
+    /// What was left open, so it does not pile up: only this week (and yesterday, on a Monday). The most recent day
+    /// shows in full, older days of the week fold under it. Anything older stays counted as a miss without an
+    /// explanation and simply stops asking.
+    @ViewBuilder
+    func unresolvedSection(_ day: TodaySnapshot, now: Date) -> some View {
+        let since = min(now.weekStart, now.startOfDay.addingDays(-1))
+        let recent = day.unresolved.filter { $0.scheduledDate >= since }
+        if let latestDay = recent.first?.scheduledDate {
+            let latest = recent.filter { $0.scheduledDate.isSameDay(as: latestDay) }
+            let older = recent.filter { !$0.scheduledDate.isSameDay(as: latestDay) }
+            VStack(spacing: 10) {
+                section(String(localized: "Uzavři, co zůstalo otevřené · \(recent.count)", bundle: .kept, locale: .kept),
+                        color: Theme.orange, tasks: latest, now: now)
+                if !older.isEmpty {
+                    Button {
+                        Haptics.light()
+                        withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) { showsOlderUnresolved.toggle() }
+                    } label: {
+                        HStack(spacing: 8) {
+                            Text(showsOlderUnresolved ? String(localized: "Skrýt starší", bundle: .kept, locale: .kept)
+                                 : String(localized: "Starší z tohoto týdne · \(older.count)", bundle: .kept, locale: .kept))
+                                .scaledFont(.body, weight: .semibold)
+                            Spacer()
+                            Image(systemName: "chevron.down")
+                                .scaledFont(.caption, weight: .bold)
+                                .rotationEffect(.degrees(showsOlderUnresolved ? 180 : 0))
+                        }
+                        .foregroundStyle(Theme.textSecondary)
+                        .padding(.horizontal, 16)
+                        .frame(minHeight: 48)
+                        .background(Theme.card)
+                        .clipShape(RoundedRectangle(cornerRadius: Theme.radius))
+                        .overlay(RoundedRectangle(cornerRadius: Theme.radius).stroke(Theme.border, lineWidth: 1))
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(PillPressStyle())
+                    if showsOlderUnresolved {
+                        section("", tasks: older, now: now)
+                            .transition(.move(edge: .top).combined(with: .opacity))
+                    }
+                }
+            }
+        }
+    }
+
     func section(_ title: String, color: Color = Theme.textSecondary, tasks: [TaskItem], now: Date) -> some View {
         VStack(spacing: 10) {
-            SectionLabel(text: title, color: color)
+            if !title.isEmpty {
+                SectionLabel(text: title, color: color)
+            }
             ForEach(tasks) { task in
                 TaskCard(
                     task: task,

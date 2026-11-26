@@ -56,6 +56,16 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack(path: $path) {
             Form {
+                // The same big title and bell as on the other tabs.
+                HStack {
+                    Text("Nastavení")
+                        .scaledFont(.title, weight: .bold)
+                        .foregroundStyle(Theme.textPrimary)
+                    Spacer()
+                    NotificationBell(circled: true)
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 8, leading: 4, bottom: 0, trailing: 4))
                 Section {
                     ProfileCard()
                 }
@@ -87,11 +97,15 @@ struct SettingsView: View {
                 }
                 .listRowBackground(Theme.card)
             }
+            .labelStyle(BoxedIconLabelStyle())
+            .contentMargins(.top, 4, for: .scrollContent)
             .scrollContentBackground(.hidden)
             .screenBackground()
+            .statusBarBlur()
             .sheet(isPresented: $showsRegistration) { RegistrationView() }
             .navigationTitle("Nastavení")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar(.hidden, for: .navigationBar)
             .toolbarBackground(Theme.background, for: .navigationBar)
             .navigationDestination(for: Page.self) { page in
                 if let settings = settingsList.first { pageView(page, settings) }
@@ -119,20 +133,20 @@ struct SettingsView: View {
                     LabeledContent {
                         Text(profile.handle).foregroundStyle(Theme.textSecondary)
                     } label: {
-                        Label("Účet", systemImage: "person.crop.circle")
+                        Label("Účet", systemImage: "person.crop.circle").labelStyle(BoxedIconLabelStyle())
                     }
                 }
             case .unavailable:
                 Button { Task { await account.reload() } } label: {
-                    Label("Účet se nenačetl, zkusit znovu", systemImage: "arrow.clockwise")
+                    Label("Účet se nenačetl, zkusit znovu", systemImage: "arrow.clockwise").labelStyle(BoxedIconLabelStyle())
                 }
             case .needsProfile:
                 Button { showsRegistration = true } label: {
-                    Label("Dokončit registraci", systemImage: "person.crop.circle.badge.plus")
+                    Label("Dokončit registraci", systemImage: "person.crop.circle.badge.plus").labelStyle(BoxedIconLabelStyle())
                 }
             case .unknown, .signedOut:
                 Button { showsRegistration = true } label: {
-                    Label("Registrovat se nebo přihlásit", systemImage: "person.crop.circle.badge.plus")
+                    Label("Registrovat se nebo přihlásit", systemImage: "person.crop.circle.badge.plus").labelStyle(BoxedIconLabelStyle())
                 }
             }
             NavigationLink {
@@ -149,7 +163,7 @@ struct SettingsView: View {
                             .background(Theme.textPrimary).clipShape(Capsule())
                     }
                 } label: {
-                    Label("Přátelé", systemImage: "person.2")
+                    Label("Přátelé", systemImage: "person.2").labelStyle(BoxedIconLabelStyle())
                 }
             }
         } footer: {
@@ -161,13 +175,7 @@ struct SettingsView: View {
     }
 
     private func pageRow(_ page: Page, _ settings: UserSettings) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: page.symbol)
-                .scaledFont(.body, weight: .semibold)
-                .foregroundStyle(Theme.textPrimary)
-                .frame(width: 32, height: 32)
-                .background(Theme.cardRaised)
-                .clipShape(RoundedRectangle(cornerRadius: 8))
+        Label {
             VStack(alignment: .leading, spacing: 2) {
                 Text(page.title)
                     .foregroundStyle(Theme.textPrimary)
@@ -176,6 +184,8 @@ struct SettingsView: View {
                     .foregroundStyle(Theme.textSecondary)
                     .lineLimit(1)
             }
+        } icon: {
+            Image(systemName: page.symbol)
         }
         .padding(.vertical, 3)
     }

@@ -15,20 +15,30 @@ extension TodayView {
         return overdue >= Self.slippingCriticalCount || allCriticalGone || weakEvening
     }
 
+    /// One alarm on the screen, as a card with a way out, instead of a shouting headline.
     func slippingBanner(_ day: TodaySnapshot) -> some View {
         let critical = day.scored.filter { $0.scoringPriority == .critical && !$0.isRemoved }
-        return VStack(alignment: .leading, spacing: 6) {
-            Text("DNEŠEK TI UTÍKÁ")
-                .scaledFont(.title, weight: .heavy)
+        let doneCritical = critical.filter(\.isDone).count
+        return HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .scaledFont(.title, weight: .bold)
                 .foregroundStyle(Theme.red)
-            if !critical.isEmpty {
-                Text("KRITICKÉ ÚKOLY \(critical.filter(\.isDone).count) / \(critical.count)")
-                    .labelStyle(Theme.red)
+                .symbolEffect(.pulse, options: .repeating)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("DNEŠEK TI UTÍKÁ").labelStyle(Theme.red)
+                Text(critical.isEmpty
+                     ? String(localized: "Večer se blíží a máš pod polovinou. Pořád to můžeš otočit.", bundle: .kept, locale: .kept)
+                     : String(localized: "Kritické úkoly: \(doneCritical) z \(critical.count) hotovo. Pořád to můžeš otočit.", bundle: .kept, locale: .kept))
+                    .scaledFont(.heading, weight: .semibold)
+                    .foregroundStyle(Theme.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
+            Spacer(minLength: 0)
         }
+        .card()
+        .overlay(RoundedRectangle(cornerRadius: Theme.radius).stroke(Theme.red.opacity(0.6), lineWidth: 1))
+        .accessibilityElement(children: .combine)
     }
-
-
 
     /// The broken streak that is currently offered for buying back, if any.
     func repairOffer(now: Date) -> StreakService.Broken? {

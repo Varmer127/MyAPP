@@ -39,6 +39,9 @@ struct WeeklyReviewView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.sectionSpacing) {
                 header
+                if let plan = weekPlans.first {
+                    SelfRewardResult(plan: plan)
+                }
                 if closed.isEmpty {
                     weekAhead
                     goalsCountdown

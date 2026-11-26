@@ -9,7 +9,7 @@ struct LanguageRow: View {
         })) {
             ForEach(AppLanguage.allCases) { Text(verbatim: $0.title).tag($0) }
         } label: {
-            Label("Jazyk", systemImage: "globe")
+            Label("Jazyk", systemImage: "globe").labelStyle(BoxedIconLabelStyle())
         }
         .tint(Theme.textPrimary)
     }

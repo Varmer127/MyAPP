@@ -96,7 +96,9 @@ extension WeekView {
                     }
                 }
                 PerformanceBar(label: String(localized: "Dodržené sliby", bundle: .kept, locale: .kept), value: ScoreEngine.promisesKept(plan.tasks))
+                promisesNote(plan)
                 PerformanceBar(label: String(localized: "Věrnost plánu", bundle: .kept, locale: .kept), value: ScoreEngine.commitmentIntegrity(plan))
+                SelfRewardProgress(plan: plan)
             }
             .card()
             .transition(.scale(scale: 0.94).combined(with: .opacity))
@@ -115,6 +117,26 @@ extension WeekView {
             }
             .card()
         }
+    }
+
+    /// What the percentage is made of, so "0 %" next to green days is never a puzzle: only closed promises count,
+    /// and what was done before the seal is not a promise.
+    func promisesNote(_ plan: WeeklyPlan) -> some View {
+        let now = Date.now
+        let closed = plan.tasks.filter { $0.isCommitted && $0.isClosed(now) && $0.countsInScores }
+        let kept = closed.filter(\.isDone).count
+        let beforeSeal = plan.tasks.filter { !$0.isCommitted && !$0.isRemoved && $0.isDone }.count
+        return VStack(alignment: .leading, spacing: 2) {
+            Text(closed.isEmpty ? String(localized: "Zatím žádný uzavřený slib.", bundle: .kept, locale: .kept)
+                 : String(localized: "Dodrženo \(kept) z \(closed.count) uzavřených slibů.", bundle: .kept, locale: .kept))
+            if beforeSeal > 0 {
+                Text("Hotové před zapečetěním (\(beforeSeal)) se do slibů nepočítají.")
+            }
+        }
+        .scaledFont(.caption)
+        .foregroundStyle(Theme.textSecondary)
+        .padding(.top, -6)
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     /// A rest day planned ahead keeps the streak alive. Two a month, so it stays a decision and not a loophole.

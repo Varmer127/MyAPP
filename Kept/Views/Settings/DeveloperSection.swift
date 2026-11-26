@@ -18,6 +18,15 @@ struct DeveloperSection: View {
     @AppStorage("devHealthDemo") private var healthDemo = false
     @State private var confirms = false
     @State private var confirmsReset = false
+    @State private var showsRewardDemo = false
+    @State private var rewardDemoState = 1
+    /// A plan that is never saved, only for showing the bet on yourself in every state.
+    @State private var demoPlan: WeeklyPlan = {
+        let plan = WeeklyPlan(weekStart: Date.now.weekStart)
+        plan.rewardText = String(localized: "Večer v kině", bundle: .kept, locale: .kept)
+        plan.rewardThreshold = 80
+        return plan
+    }()
 
     /// Still-open tasks from today on. Anything already done, skipped or failed stays as history.
     private var futureTasks: [TaskItem] {
@@ -50,6 +59,33 @@ struct DeveloperSection: View {
                 showEvening = true
             }
             .foregroundStyle(Theme.textPrimary)
+            Button("Ukázat sázku na sebe") {
+                demoPlan.rewardClaimedAt = nil
+                showsRewardDemo = true
+            }
+            .foregroundStyle(Theme.textPrimary)
+            .sheet(isPresented: $showsRewardDemo) {
+                // One state at a time, exactly as the user would see it: a week shows only one of them.
+                VStack(alignment: .leading, spacing: 16) {
+                    Picker(selection: $rewardDemoState) {
+                        Text(verbatim: "Běží").tag(0)
+                        Text(verbatim: "Zasloužená").tag(1)
+                        Text(verbatim: "Nezasloužená").tag(2)
+                    } label: { EmptyView() }
+                    .pickerStyle(.segmented)
+                    switch rewardDemoState {
+                    case 0: SelfRewardProgress(plan: demoPlan, previewState: .running(kept: 0.72)).card()
+                    case 1: SelfRewardResult(plan: demoPlan, previewState: .earned(kept: 0.86))
+                    default: SelfRewardResult(plan: demoPlan, previewState: .missed(kept: 0.64))
+                    }
+                    Spacer()
+                }
+                .padding(Theme.screenPadding)
+                .id(rewardDemoState)
+                .screenBackground()
+                .presentationDetents([.large])
+                .appAppearance()
+            }
             Toggle("Zdraví s ukázkovými daty", isOn: $healthDemo)
                 .tint(Theme.textSecondary)
                 .onChange(of: healthDemo) { _, on in

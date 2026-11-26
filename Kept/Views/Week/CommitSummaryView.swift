@@ -33,11 +33,20 @@ struct CommitSummaryView: View {
     /// Only what is still open becomes a commitment.
     private var tasks: [TaskItem] { plan.pledgeableTasks() }
 
-    private var categoryCounts: [(category: TaskCategory, count: Int)] {
-        TaskCategory.allCases.compactMap { category in
-            let count = tasks.filter { $0.category == category }.count
-            return count > 0 ? (category, count) : nil
+    /// One line per activity, grouped by name like the table below, so an own activity is never lumped into "Ostatní".
+    private var activityCounts: [(id: String, title: String, icon: String, count: Int)] {
+        Dictionary(grouping: tasks) { $0.title.activityKey }.values.compactMap { group in
+            group.first.map { (id: $0.title.activityKey, title: $0.title, icon: $0.icon, count: group.count) }
         }
+        .sorted { lhs, rhs in
+            let left = categoryOrder(lhs.id), right = categoryOrder(rhs.id)
+            return left == right ? lhs.title.localizedCompare(rhs.title) == .orderedAscending : left < right
+        }
+    }
+
+    private func categoryOrder(_ key: String) -> Int {
+        let category = tasks.first { $0.title.activityKey == key }?.category ?? .other
+        return TaskCategory.allCases.firstIndex(of: category) ?? 0
     }
 
     private var plannedText: String {
@@ -47,8 +56,27 @@ struct CommitSummaryView: View {
     }
 
     private var criticalCount: Int { tasks.filter { $0.priority == .critical }.count }
+    /// Handing in has two steps: the plan, then the optional bet on yourself on its own screen.
+    @State private var asksForBet = false
 
     var body: some View {
+        ZStack {
+            summary
+            if asksForBet {
+                SelfRewardStep(plan: plan,
+                               onBack: { withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) { asksForBet = false } },
+                               onSubmit: {
+                                   PlanService.submit(plan)
+                                   dismiss()
+                               })
+                    .transition(.move(edge: .bottom))
+                    .zIndex(1)
+            }
+        }
+        .appAppearance()
+    }
+
+    private var summary: some View {
         VStack(alignment: .leading, spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
@@ -59,13 +87,13 @@ struct CommitSummaryView: View {
                             .foregroundStyle(Theme.textPrimary)
                     }
                     VStack(alignment: .leading, spacing: 14) {
-                        ForEach(categoryCounts, id: \.category) { item in
+                        ForEach(activityCounts, id: \.id) { item in
                             HStack(alignment: .firstTextBaseline, spacing: 10) {
                                 Text("\(item.count)×")
                                     .scaledFont(.title, weight: .bold)
                                     .foregroundStyle(Theme.textPrimary)
                                     .frame(width: 48, alignment: .leading)
-                                Label(item.category.title, systemImage: item.category.icon)
+                                Label(item.title, systemImage: item.icon)
                                     .scaledFont(.heading)
                                     .foregroundStyle(Theme.textPrimary)
                             }
@@ -146,8 +174,8 @@ struct CommitSummaryView: View {
             }
             VStack(spacing: 10) {
                 Button("ODESLAT PLÁNOVAČ") {
-                    PlanService.submit(plan)
-                    dismiss()
+                    Haptics.medium()
+                    withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) { asksForBet = true }
                 }
                 .buttonStyle(PrimaryButtonStyle())
                 .disabled(minimumBlocksCommit)
@@ -157,6 +185,5 @@ struct CommitSummaryView: View {
             .padding(Theme.screenPadding)
         }
         .screenBackground()
-        .appAppearance()
     }
 }

@@ -34,7 +34,7 @@ struct ActivityIconPicker: View {
             "camera", "film", "theatermasks", "scissors", "gamecontroller",
         ]),
         IconGroup(title: String(localized: "Zdraví a klid", bundle: .kept, locale: .kept), symbols: [
-            "heart", String(localized: "figure.mind.and.body", bundle: .kept, locale: .kept), "bed.double", "drop", "fork.knife", "carrot",
+            "heart", "figure.mind.and.body", "bed.double", "drop", "fork.knife", "carrot",
             "cup.and.saucer", "pills", "stethoscope", "sun.max", "moon.stars",
         ]),
         IconGroup(title: String(localized: "Příroda a domov", bundle: .kept, locale: .kept), symbols: [

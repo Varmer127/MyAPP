@@ -197,6 +197,40 @@ struct SecondaryButtonStyle: ButtonStyle {
     }
 }
 
+/// Settings rows: every icon in the same small rounded box, so all rows line up and read as one list.
+struct BoxedIconLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 12) {
+            configuration.icon
+                .scaledFont(.body, weight: .semibold)
+                .foregroundStyle(Theme.textPrimary)
+                .frame(width: 32, height: 32)
+                .background(Theme.cardRaised)
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+            configuration.title
+                .foregroundStyle(Theme.textPrimary)
+        }
+    }
+}
+
+/// The quiet "not now" next to a real action: no fill, so it never competes with it, yet fully readable.
+struct QuietButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaledFont(.body, weight: .bold)
+            .tracking(0.8)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .foregroundStyle(Theme.textPrimary.opacity(0.75))
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 15)
+            .padding(.horizontal, 6)
+            .contentShape(Rectangle())
+            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.border, lineWidth: 1))
+            .modifier(PressBounce(isPressed: configuration.isPressed))
+    }
+}
+
 /// A ring that fills with progress, with any content in the middle.
 struct ProgressRing<Content: View>: View {
     let value: Double

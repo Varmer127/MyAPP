@@ -653,6 +653,26 @@
         }
       }
     },
+    "%@: teď %lld %%, potřebuješ %lld %%. Udrž to do neděle." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: %lld %% now, you need %lld %%. Hold it until Sunday."
+          }
+        }
+      }
+    },
+    "%@: teď %lld %%, potřebuješ %lld %%. Víkend to ještě otočí." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: %lld %% now, you need %lld %%. The weekend can still turn it around."
+          }
+        }
+      }
+    },
     "%@: v plánu %lld, cíl %lld" : {
       "localizations" : {
         "en" : {
@@ -1113,6 +1133,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "+%lld bonus points"
+          }
+        }
+      }
+    },
+    "+%lld bodů za splněnou sázku" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%lld points for winning your bet"
           }
         }
       }
@@ -1745,6 +1775,16 @@
         }
       }
     },
+    "Až uzavřeš první slib, uvidíš, jak na tom jsi." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Once you close your first promise, you'll see where you stand."
+          }
+        }
+      }
+    },
     "Bench press" : {
       "localizations" : {
         "en" : {
@@ -2206,6 +2246,16 @@
         }
       }
     },
+    "Cena: %@ bodů" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Price: %@ points"
+          }
+        }
+      }
+    },
     "Cesta" : {
       "localizations" : {
         "en" : {
@@ -2242,6 +2292,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anything to add? (optional)"
+          }
+        }
+      }
+    },
+    "Cheat meal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheat meal"
           }
         }
       }
@@ -2292,6 +2352,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You're %@ points short"
+          }
+        }
+      }
+    },
+    "Chybí ti %@ bodů. Až je nasbíráš, koupíš ji." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're %@ points short. Once you have them, it's yours."
           }
         }
       }
@@ -4127,12 +4197,62 @@
         }
       }
     },
+    "Dodrženo %lld %% slibů a odměna je dopřaná. Přesně tak to má fungovat." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You kept %lld %% of your promises and enjoyed the reward. That's exactly how it should work."
+          }
+        }
+      }
+    },
+    "Dodrženo %lld %% slibů, cíl byl %lld %%. Dopřej si to bez výčitek, je to zasloužené." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You kept %lld %% of your promises, the goal was %lld %%. Enjoy it guilt-free, you earned it."
+          }
+        }
+      }
+    },
+    "Dodrženo %lld %% slibů, cíl byl %lld %%. Příští týden si ji můžeš vsadit znovu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You kept %lld %% of your promises, the goal was %lld %%. You can bet on it again next week."
+          }
+        }
+      }
+    },
+    "Dodrženo %lld %%. Odměna je tvoje, dopřej si ji." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld %% kept. The reward is yours, go enjoy it."
+          }
+        }
+      }
+    },
     "Dodrženo %lld z %lld" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld of %lld kept"
+          }
+        }
+      }
+    },
+    "Dodrženo %lld z %lld uzavřených slibů." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kept %lld of %lld closed promises."
           }
         }
       }
@@ -4333,6 +4453,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "LETTER FROM %@"
+          }
+        }
+      }
+    },
+    "DOPŘÁL JSEM SI" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I TREATED MYSELF"
+          }
+        }
+      }
+    },
+    "Dopřáno %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enjoyed %@"
+          }
+        }
+      }
+    },
+    "Dopřáno: %lld×" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enjoyed: %lld×"
           }
         }
       }
@@ -4766,6 +4916,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "figure.mind.and.body"
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Film na velkém plátně, klidně i s popcornem." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A film on the big screen, popcorn included."
           }
         }
       }
@@ -5333,12 +5494,32 @@
         }
       }
     },
+    "Hotové před zapečetěním (%lld) se do slibů nepočítají." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done before sealing (%lld) don't count as promises."
+          }
+        }
+      }
+    },
     "Hoříš" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "On fire"
+          }
+        }
+      }
+    },
+    "Hra, na kterou se těšíš. Hraj s čistým svědomím." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The game you've been looking forward to. Play with a clear conscience."
           }
         }
       }
@@ -6171,7 +6352,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I'm on Kept as %@. You can find me by this tag."
+            "value" : "I'm on Kept as %@. You can find me by this ID."
           }
         }
       }
@@ -6182,6 +6363,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You're past the planned time and your deadline is at %@."
+          }
+        }
+      }
+    },
+    "Jídlo, na které máš chuť, bez výčitek. Zasloužené." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The meal you crave, guilt-free. Earned."
           }
         }
       }
@@ -6832,7 +7023,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rest"
+            "value" : "Quiet time"
           }
         }
       }
@@ -6872,7 +7063,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Who you'll invite"
+            "value" : "Invite"
           }
         }
       }
@@ -6923,6 +7114,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "How many steps a day?"
+          }
+        }
+      }
+    },
+    "KOLIK SLIBŮ DODRŽET" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HOW MANY PROMISES TO KEEP"
           }
         }
       }
@@ -7002,7 +7203,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy of a week"
+            "value" : "Copy a week"
           }
         }
       }
@@ -7013,6 +7214,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buy"
+          }
+        }
+      }
+    },
+    "KOUPIT ODMĚNU" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BUY THE REWARD"
           }
         }
       }
@@ -7083,6 +7294,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CRITICAL TASKS %lld / %lld"
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Kritické úkoly: %lld z %lld hotovo. Pořád to můžeš otočit." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Critical tasks: %lld of %lld done. You can still turn it around."
           }
         }
       }
@@ -7704,7 +7926,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "YOU'RE AT THE MAXIMUM"
+            "value" : "MAXED OUT"
           }
         }
       },
@@ -8105,7 +8327,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OVER PLAN"
+            "value" : "OVERTIME"
           }
         }
       }
@@ -8185,7 +8407,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Type your friend's full tag, like Jane#4827, or scan their QR code with the iPhone camera. You can't find anyone by name alone."
+            "value" : "Type your friend's full ID, like Jane#4827, or scan their QR code with the iPhone camera. You can't find anyone by name alone."
           }
         }
       },
@@ -8383,6 +8605,16 @@
         }
       }
     },
+    "NAPOSLEDY DOPŘÁNO" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RECENTLY ENJOYED"
+          }
+        }
+      }
+    },
     "Naposledy před %lld dny. Vynecháváš to." : {
       "localizations" : {
         "en" : {
@@ -8533,7 +8765,8 @@
             "value" : "GYM SETTINGS"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Nastavení sdílení se nepodařilo uložit." : {
       "localizations" : {
@@ -8772,7 +9005,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Or type your friend's full tag, like Jane#4827. You can't find anyone by name alone."
+            "value" : "Or type your friend's full ID, like Jane#4827. You can't find anyone by name alone."
           }
         }
       }
@@ -8842,7 +9075,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "NOT KEPT"
+            "value" : "I DIDN'T"
           }
         }
       }
@@ -9232,7 +9465,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Didn't work out"
+            "value" : "What didn't go well"
           }
         }
       }
@@ -9442,7 +9675,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BEHIND PLAN"
+            "value" : "FALLING BEHIND"
           }
         }
       }
@@ -9472,7 +9705,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not closed"
+            "value" : "Still open"
           }
         }
       }
@@ -9562,7 +9795,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We didn't find anyone. Check the tag."
+            "value" : "We didn't find anyone. Check the ID."
           }
         }
       }
@@ -9613,6 +9846,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "new activity"
+          }
+        }
+      }
+    },
+    "Nová hra" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A new game"
+          }
+        }
+      }
+    },
+    "Nová kniha" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A new book"
           }
         }
       }
@@ -9693,6 +9946,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "New name"
+          }
+        }
+      }
+    },
+    "Nový kousek oblečení" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something new to wear"
           }
         }
       }
@@ -9912,7 +10175,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Split name"
+            "value" : "Workout name"
           }
         }
       }
@@ -9977,6 +10240,16 @@
         }
       }
     },
+    "Něco nového na sebe, za dodržené slovo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something new to wear, for keeping your word."
+          }
+        }
+      }
+    },
     "Něco vyšlo, něco ne. Dnes můžeš navázat na to, co šlo." : {
       "localizations" : {
         "en" : {
@@ -10003,7 +10276,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld pts less than %@"
+            "value" : "%lld pp worse than %@"
           }
         }
       }
@@ -10013,7 +10286,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld pts more than %@"
+            "value" : "%lld pp better than %@"
           }
         }
       }
@@ -10074,6 +10347,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Volume"
+          }
+        }
+      }
+    },
+    "Oblíbené jídlo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your favourite meal"
           }
         }
       }
@@ -10298,6 +10581,16 @@
         }
       }
     },
+    "ODESLAT BEZ SÁZKY" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SUBMIT WITHOUT A BET"
+          }
+        }
+      }
+    },
     "Odeslat nahlášení" : {
       "localizations" : {
         "en" : {
@@ -10313,7 +10606,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "SEND THE PLANNER"
+            "value" : "SUBMIT THE PLAN"
           }
         }
       }
@@ -10423,7 +10716,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PENALTY-FREE POSTPONEMENT"
+            "value" : "POSTPONE WITHOUT PENALTY"
           }
         }
       }
@@ -10538,6 +10831,76 @@
         }
       }
     },
+    "ODMĚNA" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REWARD"
+          }
+        }
+      }
+    },
+    "ODMĚNA JE TVOJE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "THE REWARD IS YOURS"
+          }
+        }
+      }
+    },
+    "Odměna ještě není jistá" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The reward isn't safe yet"
+          }
+        }
+      }
+    },
+    "Odměna na dosah" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reward within reach"
+          }
+        }
+      }
+    },
+    "ODMĚNA TENTOKRÁT NE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NO REWARD THIS TIME"
+          }
+        }
+      }
+    },
+    "Odměna, když dodržíš slovo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A reward for keeping your word."
+          }
+        }
+      }
+    },
+    "Odměny pro sebe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rewards for yourself"
+          }
+        }
+      }
+    },
     "Odpolední kontrola" : {
       "localizations" : {
         "en" : {
@@ -10563,7 +10926,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rest"
+            "value" : "Rest day"
           }
         }
       }
@@ -10663,7 +11026,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tick off set"
+            "value" : "Mark set done"
           }
         }
       }
@@ -10904,7 +11267,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opened"
+            "value" : "Open"
           }
         }
       }
@@ -11024,7 +11387,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fifty"
+            "value" : "50K"
           }
         }
       }
@@ -11034,7 +11397,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Splits"
+            "value" : "Workouts"
           }
         }
       }
@@ -11044,7 +11407,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You set the splits and exercises on offer in Gym → Settings."
+            "value" : "You set the workouts and exercises on offer in Gym → Settings."
           }
         }
       }
@@ -11054,7 +11417,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Splits, exercises, rests"
+            "value" : "Workouts, exercises, rests"
           }
         }
       }
@@ -11064,17 +11427,18 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Splits, exercises, weekly goal and rests"
+            "value" : "Workouts, exercises, weekly goal and rests"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Partie, cviky, týdenní cíl a pauzy. Najdeš je i přímo v sekci Gym." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Splits, exercises, weekly goal and rests. Also right in the Gym section."
+            "value" : "Workouts, exercises, weekly goal and rests. Also right in the Gym section."
           }
         }
       }
@@ -11175,7 +11539,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rest in workout"
+            "value" : "Rest between sets"
           }
         }
       }
@@ -11375,7 +11739,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plan. Seal. Word."
+            "value" : "Plan. Seal. Keep."
           }
         }
       }
@@ -11595,7 +11959,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "INSURE THE STREAK"
+            "value" : "PROTECT YOUR STREAK"
           }
         }
       }
@@ -11626,6 +11990,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Streak insurance used"
+          }
+        }
+      }
+    },
+    "Pojmenuj si vlastní odměnu a urči její cenu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name your own reward and set its price."
           }
         }
       }
@@ -11805,7 +12179,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Send tag"
+            "value" : "Share my ID"
           }
         }
       }
@@ -11866,6 +12240,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Last reminder"
+          }
+        }
+      }
+    },
+    "Poslední týdny držíš průměrně %lld %% slibů." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lately you keep %lld %% of your promises on average."
           }
         }
       }
@@ -12028,7 +12412,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "USE JUST NOW"
+            "value" : "USE JUST THIS ONCE"
           }
         }
       }
@@ -12038,7 +12422,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It worked"
+            "value" : "What went well"
           }
         }
       }
@@ -12969,7 +13353,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "previous 30 days"
+            "value" : "the previous 30 days"
           }
         }
       }
@@ -13214,6 +13598,16 @@
         }
       }
     },
+    "Při %lld %% dodržených slibů a víc si dopřeješ: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep %lld %% of your promises or more and you get: %@"
+          }
+        }
+      }
+    },
     "Při každém otevření aplikace. Kdo vezme telefon, tvoje plány ani deník neuvidí." : {
       "localizations" : {
         "en" : {
@@ -13369,7 +13763,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add split"
+            "value" : "Add workout"
           }
         }
       }
@@ -13841,7 +14235,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A pleasant amount of daily movement."
+            "value" : "Easy daily movement."
           }
         }
       }
@@ -13972,6 +14366,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Original vs. current plan"
+          }
+        }
+      }
+    },
+    "RADŠI BEZ SÁZKY" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NO BET THIS TIME"
           }
         }
       }
@@ -14256,6 +14660,16 @@
         }
       }
     },
+    "Ráno bez budíku" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A morning without an alarm"
+          }
+        }
+      }
+    },
     "S" : {
       "localizations" : {
         "en" : {
@@ -14472,6 +14886,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "HIDE COMPARISON"
+          }
+        }
+      }
+    },
+    "Skrýt starší" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide older"
           }
         }
       }
@@ -14901,7 +15325,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Done it"
+            "value" : "I did it"
           }
         }
       }
@@ -14931,7 +15355,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DONE, BUT LATE"
+            "value" : "I DID IT LATE"
           }
         }
       }
@@ -15476,6 +15900,16 @@
         }
       }
     },
+    "Starší z tohoto týdne · %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Older from this week · %lld"
+          }
+        }
+      }
+    },
     "Statistiky" : {
       "localizations" : {
         "en" : {
@@ -15613,7 +16047,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A hundred"
+            "value" : "100K"
           }
         }
       }
@@ -15624,6 +16058,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Machine"
+          }
+        }
+      }
+    },
+    "STROP %@ · %@ BODŮ PROPADLO" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CAP %@ · %@ POINTS LOST"
           }
         }
       }
@@ -15643,7 +16087,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Withdraw"
+            "value" : "Take back"
           }
         }
       }
@@ -15653,7 +16097,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "WITHDRAW THE PLANNER"
+            "value" : "TAKE THE PLAN BACK"
           }
         }
       }
@@ -15663,7 +16107,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Withdraw the planner?"
+            "value" : "Take the plan back?"
           }
         }
       }
@@ -15784,6 +16228,27 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The bet is settled"
+          }
+        }
+      }
+    },
+    "SÁZKA NA SEBE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BET ON YOURSELF"
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "SÁZKA NA SEBE · %lld %%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BET ON YOURSELF · %lld %%"
           }
         }
       }
@@ -16059,6 +16524,16 @@
         }
       }
     },
+    "Ta, kterou máš dlouho v košíku." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The one that's been in your cart for ages."
+          }
+        }
+      }
+    },
     "Tak napůl" : {
       "localizations" : {
         "en" : {
@@ -16114,7 +16589,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This is how friends find you. Nobody can find you by name alone; they need your full tag or your QR code."
+            "value" : "This is how friends find you. Nobody can find you by name alone; they need your full ID or your QR code."
           }
         }
       }
@@ -16274,7 +16749,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This task is part of your commitment. Moving it, lowering its priority or weight, and changing the deadline are recorded and lower your plan integrity."
+            "value" : "This task is part of your commitment. Moving it, lowering its priority or weight, and changing the deadline are recorded and count against sticking to the plan."
           }
         }
       }
@@ -16285,6 +16760,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This task needs proof."
+          }
+        }
+      }
+    },
+    "Tentokrát ne: dodrženo %lld %% z potřebných %lld %%." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not this time: %lld %% kept of the %lld %% needed."
           }
         }
       }
@@ -16335,6 +16820,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "now"
+          }
+        }
+      }
+    },
+    "Teď %lld %%, na odměnu potřebuješ %lld %%." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now %lld %%, you need %lld %% for the reward."
+          }
+        }
+      }
+    },
+    "Teď %lld %%. Drž to, odměna je na dosah." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now %lld %%. Hold on, the reward is within reach."
           }
         }
       }
@@ -16414,7 +16919,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This is your tag. Friends find you by it."
+            "value" : "This is your ID. Friends find you by it."
           }
         }
       }
@@ -16694,7 +17199,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your tag"
+            "value" : "Your ID"
           }
         }
       }
@@ -17465,7 +17970,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thirty"
+            "value" : "30K"
           }
         }
       }
@@ -17505,7 +18010,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show a friend your QR code, or send them your tag. You decide what you share."
+            "value" : "Show a friend your QR code, or send them your ID. You decide what you share."
           }
         }
       }
@@ -17585,7 +18090,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "End buddyship"
+            "value" : "Stop being buddies"
           }
         }
       }
@@ -17650,6 +18155,16 @@
         }
       }
     },
+    "Ukázat sázku na sebe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show the bet on yourself"
+          }
+        }
+      }
+    },
     "Ukázat týdenní příběh" : {
       "localizations" : {
         "en" : {
@@ -17685,7 +18200,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Demo"
+            "value" : "Preview"
           }
         }
       }
@@ -18162,6 +18677,16 @@
         }
       }
     },
+    "UŽIJ SI TO" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ENJOY IT"
+          }
+        }
+      }
+    },
     "V banku" : {
       "localizations" : {
         "en" : {
@@ -18371,7 +18896,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Measure"
+            "value" : "Metric"
           }
         }
       }
@@ -18412,6 +18937,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Evening is coming"
+          }
+        }
+      }
+    },
+    "Večer se blíží a máš pod polovinou. Pořád to můžeš otočit." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evening is coming and you're under half. You can still turn it around."
+          }
+        }
+      }
+    },
+    "Večer v kině" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A night at the cinema"
           }
         }
       }
@@ -18532,6 +19077,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your own reason can have at most %lld words."
+          }
+        }
+      }
+    },
+    "Vlastní odměna" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your own reward"
           }
         }
       }
@@ -18661,7 +19216,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move back to open"
+            "value" : "Reopen"
           }
         }
       }
@@ -18736,6 +19291,16 @@
         }
       }
     },
+    "VSADIT SE A ODESLAT" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BET AND SUBMIT"
+          }
+        }
+      }
+    },
     "Vsadit se s přáteli" : {
       "localizations" : {
         "en" : {
@@ -18745,6 +19310,27 @@
           }
         }
       }
+    },
+    "VSADÍŠ SE NA SEBE?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BET ON YOURSELF?"
+          }
+        }
+      }
+    },
+    "Vsaď se na sebe. Když tento týden dodržíš dost slibů, dopřeješ si odměnu. Nepovinné." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bet on yourself. Keep enough promises this week and treat yourself to a reward. Optional."
+          }
+        }
+      },
+      "extractionState" : "stale"
     },
     "Vsaď se o body" : {
       "localizations" : {
@@ -18802,6 +19388,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose what you want in the tab bar. You can have at most %lld extra tabs and change it here any time. Screens that are off stay available below in More screens."
+          }
+        }
+      }
+    },
+    "Vyber si, čím se odměníš a kolik slibů musíš dodržet. Po konci týdne ti Kept řekne, jestli je tvoje. Nepovinné." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick your reward and how many promises you need to keep. When the week is over, Kept tells you if it's yours. Optional."
           }
         }
       }
@@ -18936,6 +19532,16 @@
         }
       }
     },
+    "VYMYSLET VLASTNÍ ODMĚNU" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MAKE UP YOUR OWN REWARD"
+          }
+        }
+      }
+    },
     "Vyměnit" : {
       "localizations" : {
         "en" : {
@@ -18981,7 +19587,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn off by itself in"
+            "value" : "Turn off automatically after"
           }
         }
       }
@@ -19561,7 +20167,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plan integrity"
+            "value" : "Sticking to the plan"
           }
         }
       }
@@ -19671,7 +20277,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "All splits"
+            "value" : "All muscles"
           }
         }
       }
@@ -19843,7 +20449,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "From the library"
+            "value" : "From Photos"
           }
         }
       }
@@ -20233,7 +20839,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sealed. Now every task is a promise. Deleting or moving one lowers your plan integrity."
+            "value" : "Sealed. Now every task is a promise. Deleting or moving one counts against sticking to the plan."
           }
         }
       }
@@ -20597,6 +21203,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No challenge yet. Challenge your friends to see who does more."
+          }
+        }
+      }
+    },
+    "Zatím žádný uzavřený slib." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No closed promise yet."
           }
         }
       }
@@ -21038,7 +21654,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy tag"
+            "value" : "Copy my ID"
           }
         }
       }
@@ -21299,6 +21915,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Back"
+          }
+        }
+      }
+    },
+    "Zpět k plánu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to the plan"
           }
         }
       }
@@ -22126,7 +22752,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Brief time"
+            "value" : "Morning brief time"
           }
         }
       }
@@ -22448,6 +23074,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "partly: %lld"
+          }
+        }
+      }
+    },
+    "Čím se odměníš? Třeba masáž" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How will you treat yourself? Say, a massage"
+          }
+        }
+      }
+    },
+    "Čím se odměníš? Třeba večer v kině" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How will you treat yourself? Say, a night at the cinema"
           }
         }
       }

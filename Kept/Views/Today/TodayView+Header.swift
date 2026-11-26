@@ -84,7 +84,7 @@ extension TodayView {
     func header(now: Date, day: TodaySnapshot) -> some View {
         let streak = day.streak
         let atRisk = streakAtRisk(day, now: now)
-        // The date shares a row with the bell and the flame; the add button sits under them, across the width.
+        // The date shares a row with the flame and the bell (the bell in the corner, as on the other screens); the add button sits under them, across the width.
         // With larger text the date wraps or shrinks a little instead of pushing the bell and the flame to a row
         // of their own; only at the accessibility sizes do they stack.
         return VStack(alignment: .leading, spacing: 14) {
@@ -93,8 +93,8 @@ extension TodayView {
                     dateBlock(now: now, atRisk: atRisk, streak: streak)
                     HStack(spacing: 12) {
                         Spacer()
-                        NotificationBell()
                         flame(streak: streak, atRisk: atRisk)
+                        NotificationBell()
                     }
                 }
             } else {
@@ -102,9 +102,9 @@ extension TodayView {
                     dateBlock(now: now, atRisk: atRisk, streak: streak)
                         .layoutPriority(1)
                     Spacer(minLength: 0)
-                    NotificationBell()
-                        .fixedSize()
                     flame(streak: streak, atRisk: atRisk)
+                        .fixedSize()
+                    NotificationBell()
                         .fixedSize()
                 }
             }
@@ -325,7 +325,10 @@ extension TodayView {
                 }
                 let others = open.filter { $0.uid != next?.uid }
                 if !others.isEmpty {
+                    // The row keeps its full tap height, but the card does not grow empty space under it.
                     upcoming(others)
+                        .padding(.top, -6)
+                        .padding(.bottom, upcomingExpanded ? 0 : -12)
                 }
             }
             .card()

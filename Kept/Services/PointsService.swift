@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 
 /// Points earned by keeping commitments, spent on a pass that cancels one commitment without penalty
 /// or on buying back a broken streak.
@@ -9,15 +10,22 @@ enum PointsService {
     /// A completed task that was added from one of the app's own suggestions.
     static let perSuggestion = 50
     static let passCost = 1000
-    /// At most this many passes can be saved up; points earned beyond that are lost.
-    static let maxStoredPasses = 2
     /// Buying back a broken streak, for every day that broke it.
     static let streakRepairCost = 500
 
     /// Everyone starts with this much, so the first pass is within reach.
     static let startingBalance = 750
 
-    static var cap: Int { passCost * maxStoredPasses }
+    /// The most points that can be held. What is earned beyond it is lost, and the user is told every time.
+    static let cap = 5000
+    /// An earned bet on yourself: the week kept as promised also pays.
+    static let rewardBonus = 100
+
+    /// The balance and how many points the cap has swallowed so far, replayed from the same history.
+    struct Ledger: Equatable {
+        var balance: Int
+        var lostToCap: Int
+    }
 
     /// Points a task has earned so far.
     static func earned(by task: TaskItem) -> Int {
@@ -30,6 +38,10 @@ enum PointsService {
 
     /// Current balance: earnings, milestone bonuses, diary entries, shop purchases, spent passes and streak repairs replayed in time order, with the cap applied along the way.
     static func balance(_ tasks: [TaskItem], purchases: [PointsPurchase], diary: [DiaryEntry], now: Date = .now) -> Int {
+        ledger(tasks, purchases: purchases, diary: diary, now: now).balance
+    }
+
+    static func ledger(_ tasks: [TaskItem], purchases: [PointsPurchase], diary: [DiaryEntry], now: Date = .now) -> Ledger {
         var events: [(date: Date, change: Int)] = purchases.map { ($0.date, -$0.cost) }
         events += DiaryService.pointEvents(diary)
         // Stakes held in bets and what came back from them.
@@ -54,9 +66,24 @@ enum PointsService {
                 events.append((repairedAt, -streakRepairCost))
             }
         }
-        return events.sorted { $0.date < $1.date }.reduce(startingBalance) { balance, event in
-            event.change > 0 ? min(cap, balance + event.change) : max(0, balance + event.change)
+        // Every earned bet on yourself pays once, when its week ends.
+        var seenPlans = Set<PersistentIdentifier>()
+        for plan in tasks.compactMap(\.plan) where seenPlans.insert(plan.persistentModelID).inserted {
+            if case .earned = SelfReward.state(plan, now: now) {
+                events.append((plan.weekEnd, rewardBonus))
+            }
         }
+        var ledger = Ledger(balance: startingBalance, lostToCap: 0)
+        for event in events.sorted(by: { $0.date < $1.date }) {
+            if event.change > 0 {
+                let room = max(0, cap - ledger.balance)
+                ledger.lostToCap += max(0, event.change - room)
+                ledger.balance += min(event.change, room)
+            } else {
+                ledger.balance = max(0, ledger.balance + event.change)
+            }
+        }
+        return ledger
     }
 
     static func unused(_ item: ShopItem, in purchases: [PointsPurchase]) -> Int {

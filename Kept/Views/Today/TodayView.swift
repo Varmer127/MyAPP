@@ -97,6 +97,8 @@ struct TodayView: View {
 
     /// The open task the user picked from the list to be the main one, with its "Splnil jsem" button.
     @State var pinnedNext: UUID?
+    /// Older open tasks of this week stay folded under the most recent day until asked for.
+    @State var showsOlderUnresolved = false
 
 
     /// Watched only so the screen is drawn again when a rest day is set or cleared.
@@ -246,12 +248,17 @@ struct TodayView: View {
         }
         .sheet(isPresented: $showsShop) { ShopView() }
         // Every rise of the balance gets a short celebration: completing, partial completion, a milestone bonus.
-        .onChange(of: PointsService.balance(tasks, purchases: purchases, diary: diary)) { old, new in
-            if new > old { pointsGain = PointsGain(amount: new - old) }
+        // Points that hit the cap are lost: that never passes silently, it warns and offers the shop instead.
+        .onChange(of: PointsService.ledger(tasks, purchases: purchases, diary: diary)) { old, new in
+            if new.lostToCap > old.lostToCap {
+                pointsGain = PointsGain(amount: max(0, new.balance - old.balance), lost: new.lostToCap - old.lostToCap)
+            } else if new.balance > old.balance {
+                pointsGain = PointsGain(amount: new.balance - old.balance)
+            }
         }
         .overlay(alignment: .bottom) {
             if let pointsGain {
-                PointsGainToast(amount: pointsGain.amount, text: pointsGain.text, onSpend: { showsShop = true }) {
+                PointsGainToast(amount: pointsGain.amount, text: pointsGain.text, lost: pointsGain.lost, onSpend: { showsShop = true }) {
                     self.pointsGain = nil
                 }
                 .id(pointsGain.id)
@@ -497,6 +504,7 @@ struct TodayView: View {
                 todaysPromise(day, now: now)
                 FirstWeekCard(tasks: tasks, plans: plans, streak: day.streak,
                               onboardedAt: settingsList.first?.onboardedAt, onOpenWeek: openWeek)
+                SelfRewardToday(plans: plans)
                 if slipping {
                     slippingBanner(day)
                 }
@@ -508,9 +516,7 @@ struct TodayView: View {
                 if showsRealityCheckCard(day, now: now) {
                     realityCheckCard
                 }
-                if !day.unresolved.isEmpty {
-                    section(String(localized: "Uzavři, co zůstalo otevřené · \(day.unresolved.count)", bundle: .kept, locale: .kept), color: Theme.orange, tasks: day.unresolved, now: now)
-                }
+                unresolvedSection(day, now: now)
                 if !day.critical.isEmpty {
                     section(String(localized: "Kritické", bundle: .kept, locale: .kept), tasks: day.critical, now: now)
                 }
@@ -537,6 +543,16 @@ struct TodayView: View {
         .overlay(alignment: .top) {
             if compactHeader, !day.visible.isEmpty {
                 compactBar(day)
+                    .padding(.bottom, 10)
+                    .background(alignment: .top) {
+                        // A soft band behind the clock and the bar, so cards never show through under the status bar.
+                        Rectangle()
+                            .fill(.regularMaterial)
+                            .mask(LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.75),
+                                                         .init(color: .clear, location: 1)],
+                                                 startPoint: .top, endPoint: .bottom))
+                            .ignoresSafeArea(edges: .top)
+                    }
                     .transition(.move(edge: .top).combined(with: .opacity))
             }
         }

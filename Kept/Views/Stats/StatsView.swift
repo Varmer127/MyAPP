@@ -60,11 +60,14 @@ struct StatsView: View {
                                     selection: $period, accessibilityLabel: "Období")
                 }
                 Group {
-                    scores
                     counts
                     if period != .today {
                         ConsistencySection(tasks: tasks, period: period,
                                            diaryDays: Set(diary.filter(\.hasWriting).map { $0.day.startOfDay }))
+                    }
+                    // Reliability reads best right after the calendar it is made of.
+                    scores
+                    if period != .today {
                         TrendSection(tasks: tasks, period: period)
                     }
                     recoveryAndExcuses
@@ -208,12 +211,13 @@ struct StatsView: View {
         return Int(((current - previous) * 100).rounded())
     }
 
-    private var previousName: LocalizedStringKey {
+    /// A plain String: it goes inside another text, where a LocalizedStringKey would print its own description.
+    private var previousName: String {
         switch period {
-        case .today: "včera"
-        case .week: "minulý týden"
-        case .month: "předchozích 30 dní"
-        case .year: "loni ve stejnou dobu"
+        case .today: String(localized: "včera", bundle: .kept, locale: .kept)
+        case .week: String(localized: "minulý týden", bundle: .kept, locale: .kept)
+        case .month: String(localized: "předchozích 30 dní", bundle: .kept, locale: .kept)
+        case .year: String(localized: "loni ve stejnou dobu", bundle: .kept, locale: .kept)
         }
     }
 

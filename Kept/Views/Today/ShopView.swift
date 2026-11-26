@@ -13,6 +13,9 @@ struct ShopView: View {
     @State private var showsPassInfo = false
     /// How many times each row's price was tapped without enough points; drives the shake.
     @State private var refusals: [String: Int] = [:]
+    @State private var showsCustomReward = false
+    /// A short "enjoy it" after buying a treat.
+    @State private var treatToast: PointsGain?
 
     private var balance: Int { PointsService.balance(tasks, purchases: purchases, diary: diary) }
 
@@ -28,7 +31,7 @@ struct ShopView: View {
                                 summary: String(localized: "Plamínek se vrátí, jako by se nepřerušil. Jde to jen 48 hodin od půlnoci, kdy série skončila.", bundle: .kept, locale: .kept),
                                 cost: broken.cost, note: nil) { confirmRepair = broken }
                         }
-                        ForEach(ShopItem.allCases) { item in
+                        ForEach(ShopItem.tools) { item in
                             let owned = PointsService.unused(item, in: purchases)
                             row(symbol: item.symbol, title: item.title, summary: item.summary, cost: item.cost,
                                 note: note(for: item, owned: owned),
@@ -36,6 +39,7 @@ struct ShopView: View {
                         }
                         passRow
                     }
+                    treats
                     milestones
                 }
                 .padding(.horizontal, Theme.screenPadding)
@@ -55,8 +59,18 @@ struct ShopView: View {
         .alert(confirmItem.map { "Koupit „\($0.title)“ za \($0.cost) bodů?" } ?? "",
                isPresented: Binding(get: { confirmItem != nil }, set: { if !$0 { confirmItem = nil } }),
                presenting: confirmItem) { item in
-            Button("Koupit") { withAnimation { context.insert(PointsPurchase(item)) } }
+            Button("Koupit") { buy(PointsPurchase(item)) }
             Button("Zrušit", role: .cancel) {}
+        }
+        .sheet(isPresented: $showsCustomReward) {
+            CustomRewardSheet(balance: balance) { title, cost in buy(PointsPurchase(customTitle: title, cost: cost)) }
+        }
+        .overlay(alignment: .bottom) {
+            if let treatToast {
+                PointsGainToast(amount: 0, text: treatToast.text) { self.treatToast = nil }
+                    .id(treatToast.id)
+                    .padding(.bottom, 24)
+            }
         }
         .alert("Propustku použiješ u úkolu", isPresented: $showsPassInfo) {
             Button("Rozumím", role: .cancel) {}
@@ -91,6 +105,51 @@ struct ShopView: View {
         .animation(.easeOut(duration: 0.4), value: balance)
     }
 
+    private func buy(_ purchase: PointsPurchase) {
+        withAnimation { context.insert(purchase) }
+        if purchase.kind == .custom || ShopItem.treats.contains(purchase.kind) {
+            Haptics.success()
+            treatToast = PointsGain(amount: 0, text: String(localized: "UŽIJ SI TO", bundle: .kept, locale: .kept))
+        }
+    }
+
+    /// Points turned into something real: a meal, a film, a book. Nothing changes in the app, it is a promise kept to yourself.
+    private var treats: some View {
+        let bought = purchases.filter { $0.kind == .custom || ShopItem.treats.contains($0.kind) }.sorted { $0.date > $1.date }
+        return VStack(spacing: 10) {
+            SectionLabel(text: String(localized: "Odměny pro sebe", bundle: .kept, locale: .kept))
+            ForEach(ShopItem.treats) { item in
+                let count = bought.filter { $0.kind == item }.count
+                row(symbol: item.symbol, title: item.title, summary: item.summary, cost: item.cost,
+                    note: count > 0 ? String(localized: "Dopřáno: \(count)×", bundle: .kept, locale: .kept) : nil) { confirmItem = item }
+            }
+            Button {
+                Haptics.light()
+                showsCustomReward = true
+            } label: {
+                Label("VYMYSLET VLASTNÍ ODMĚNU", systemImage: "plus")
+            }
+            .buttonStyle(SecondaryButtonStyle())
+            if !bought.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("NAPOSLEDY DOPŘÁNO").labelStyle()
+                    ForEach(bought.prefix(5)) { purchase in
+                        HStack {
+                            Label(purchase.title, systemImage: purchase.kind.symbol)
+                                .scaledFont(.body)
+                                .foregroundStyle(Theme.textPrimary)
+                            Spacer()
+                            Text(purchase.date.dayMonthText)
+                                .scaledFont(.caption)
+                                .foregroundStyle(Theme.textSecondary)
+                        }
+                    }
+                }
+                .card()
+            }
+        }
+    }
+
     private func note(for item: ShopItem, owned: Int) -> String? {
         switch item {
         case .streakInsurance:
@@ -98,6 +157,8 @@ struct ShopView: View {
         case .extraPostpone:
             PointsService.extraPostponements(purchases) > 0
                 ? String(localized: "Tento měsíc koupeno: \(PointsService.extraPostponements(purchases))", bundle: .kept, locale: .kept) : nil
+        default:
+            nil
         }
     }
 
@@ -210,5 +271,66 @@ private struct Shake: GeometryEffect {
 
     func effectValue(size: CGSize) -> ProjectionTransform {
         ProjectionTransform(CGAffineTransform(translationX: Self.distance * sin(animatableData * .pi * 2 * Self.swings), y: 0))
+    }
+}
+
+/// An own reward: a name and a price within the cap.
+private struct CustomRewardSheet: View {
+    let balance: Int
+    let onBuy: (String, Int) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var title = ""
+    @State private var cost = 1000
+
+    private var trimmed: String { title.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    var body: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 20) {
+                Image(systemName: "gift.fill")
+                    .scaledFont(44, weight: .bold)
+                    .foregroundStyle(Theme.orange)
+                    .symbolEffect(.bounce, value: trimmed.isEmpty)
+                TextField("Čím se odměníš? Třeba masáž", text: $title)
+                    .scaledFont(.body)
+                    .padding(12)
+                    .background(Theme.card)
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(Theme.border, lineWidth: 1))
+                    .onChange(of: title) { _, text in
+                        if text.count > SelfReward.maxLength { title = String(text.prefix(SelfReward.maxLength)) }
+                    }
+                Stepper(value: $cost, in: ShopItem.customCostRange, step: 100) {
+                    Text("Cena: \(cost.formatted(.number.locale(.app))) bodů")
+                        .scaledFont(.body, weight: .semibold)
+                        .foregroundStyle(Theme.textPrimary)
+                        .contentTransition(.numericText())
+                }
+                .sensoryFeedback(.selection, trigger: cost)
+                if cost > balance {
+                    Text("Chybí ti \((cost - balance).formatted(.number.locale(.app))) bodů. Až je nasbíráš, koupíš ji.")
+                        .scaledFont(.caption)
+                        .foregroundStyle(Theme.textSecondary)
+                }
+                Spacer()
+                Button("KOUPIT ODMĚNU") {
+                    onBuy(trimmed, cost)
+                    dismiss()
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                .disabled(trimmed.isEmpty || cost > balance)
+            }
+            .padding(Theme.screenPadding)
+            .screenBackground()
+            .navigationTitle("Vlastní odměna")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Zrušit") { dismiss() }.foregroundStyle(Theme.textPrimary)
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+        .appAppearance()
     }
 }

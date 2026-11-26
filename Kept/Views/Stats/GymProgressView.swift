@@ -29,34 +29,25 @@ struct GymProgressView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.sectionSpacing) {
-                HStack {
+                HStack(spacing: 10) {
                     Text("Gym")
                         .scaledFont(.title, weight: .bold)
                         .foregroundStyle(Theme.textPrimary)
                     Spacer()
-                    NotificationBell(circled: true)
-                }
-                NavigationLink {
-                    GymSettingsView()
-                } label: {
-                    HStack(spacing: 12) {
-                        Image(systemName: "gearshape.fill")
-                            .scaledFont(.heading)
+                    // Settings in the corner, next to the bell: the screen opens on the training, not on its setup.
+                    NavigationLink {
+                        GymSettingsView()
+                    } label: {
+                        Image(systemName: "gearshape")
+                            .scaledFont(.heading, weight: .semibold)
                             .foregroundStyle(Theme.textPrimary)
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text("NASTAVENÍ GYMU").labelStyle(Theme.textPrimary)
-                            Text("Partie, cviky, týdenní cíl a pauzy")
-                                .scaledFont(.caption)
-                                .foregroundStyle(Theme.textSecondary)
-                        }
-                        Spacer()
-                        Image(systemName: "chevron.right").foregroundStyle(Theme.textTertiary)
+                            .frame(width: 44, height: 44)
+                            .background(Circle().fill(Theme.card).overlay(Circle().stroke(Theme.border, lineWidth: 1)))
+                            .contentShape(Circle())
                     }
-                    .padding(16)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Theme.cardRaised)
-                    .clipShape(RoundedRectangle(cornerRadius: Theme.radius))
-                    .overlay(RoundedRectangle(cornerRadius: Theme.radius).stroke(Theme.textPrimary.opacity(0.25), lineWidth: 1))
+                    .buttonStyle(PillPressStyle())
+                    .accessibilityLabel("Nastavení gymu")
+                    NotificationBell(circled: true)
                 }
                 summary
                 if isAdvanced {

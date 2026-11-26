@@ -59,6 +59,8 @@ enum NotificationManager {
     private static let focusEndID = "focus.end"
     private static let restEndID = "gym.rest"
     private static let reflectionHour = 18
+    /// Saturday afternoon: late enough to know where the bet stands, early enough to still turn it around.
+    private static let rewardNudgeMinutes = 16 * 60
     private static let savageHeadlineLevel = 3
     /// About what a banner shows in its two lines before cutting the text off.
     nonisolated static let bannerLength = 80
@@ -86,6 +88,26 @@ enum NotificationManager {
 
     static func authorizationStatus() async -> UNAuthorizationStatus {
         await center.notificationSettings().authorizationStatus
+    }
+
+    /// Before the week ends: where the bet on yourself stands and what it needs, while there is still time.
+    private static func rewardNudge(plans: [WeeklyPlan], now: Date) -> Planned? {
+        guard let plan = plans.first(where: { $0.weekStart == now.weekStart }),
+              case .running(let kept)? = SelfReward.state(plan, now: now) else { return nil }
+        let date = time(rewardNudgeMinutes, on: plan.weekStart.addingDays(5))
+        guard date > now else { return nil }
+        let reward = plan.rewardText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let threshold = plan.rewardThreshold
+        let percent = kept.map(SelfReward.percent)
+        let onTrack = kept.map { SelfReward.reaches($0, threshold) } == true
+        return Planned(
+            id: "reward.\(plan.weekStart.weekNumber)", date: date,
+            title: onTrack ? String(localized: "Odměna na dosah", bundle: .kept, locale: .kept)
+                           : String(localized: "Odměna ještě není jistá", bundle: .kept, locale: .kept),
+            body: onTrack
+                ? String(localized: "\(reward): teď \(percent ?? 0) %, potřebuješ \(threshold) %. Udrž to do neděle.", bundle: .kept, locale: .kept)
+                : String(localized: "\(reward): teď \(percent ?? 0) %, potřebuješ \(threshold) %. Víkend to ještě otočí.", bundle: .kept, locale: .kept),
+            route: .planning)
     }
 
     static func reschedule(context: ModelContext, now: Date = .now) async {
@@ -188,6 +210,9 @@ enum NotificationManager {
                 id: "reflection", date: time(reflectionHour * 60, on: now.weekStart.addingDays(6)),
                 title: String(localized: "Týden končí", bundle: .kept, locale: .kept), body: String(localized: "Jak se ti dařilo? Pár řádků do deníčku a týden je uzavřený.", bundle: .kept, locale: .kept),
                 route: .today))
+        }
+        if let bet = rewardNudge(plans: plans, now: now) {
+            planned.append(bet)
         }
         for sealing in plans {
             guard let sealDate = sealing.sealDate else { continue }
