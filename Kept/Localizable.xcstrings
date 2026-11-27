@@ -3159,6 +3159,16 @@
         }
       }
     },
+    "DALŠÍ NA DNES · %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ALSO TODAY · %lld"
+          }
+        }
+      }
+    },
     "Další obrazovky" : {
       "localizations" : {
         "en" : {
@@ -3630,6 +3640,16 @@
         }
       }
     },
+    "Dnes máš hotovo %lld z %lld. Do půlnoci to ještě stihneš otočit." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done today: %lld of %lld. There's still time to turn it around before midnight."
+          }
+        }
+      }
+    },
     "Dnes máš prázdno." : {
       "localizations" : {
         "en" : {
@@ -3857,6 +3877,16 @@
         }
       }
     },
+    "Dnešek ti utíká" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today is slipping away"
+          }
+        }
+      }
+    },
     "Dnešní kroky" : {
       "localizations" : {
         "en" : {
@@ -3993,6 +4023,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "until %@"
+          }
+        }
+      }
+    },
+    "do %@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "by %@ · %@"
           }
         }
       }
@@ -7018,6 +7058,16 @@
         }
       }
     },
+    "Klepnutím se úkol rozbalí" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to expand the task"
+          }
+        }
+      }
+    },
     "Klid" : {
       "localizations" : {
         "en" : {
@@ -7307,7 +7357,8 @@
             "value" : "Critical tasks: %lld of %lld done. You can still turn it around."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Kritický" : {
       "localizations" : {
@@ -9716,6 +9767,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inappropriate sexual content"
+          }
+        }
+      }
+    },
+    "Nezvládnu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can't today"
           }
         }
       }
@@ -14680,6 +14741,16 @@
         }
       }
     },
+    "Sbalit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collapse"
+          }
+        }
+      }
+    },
     "Sdílej svůj týden a drž se s kamarády" : {
       "localizations" : {
         "en" : {
@@ -14848,7 +14919,8 @@
             "value" : "Hides the other tasks"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Skryto" : {
       "localizations" : {
@@ -18213,7 +18285,8 @@
             "value" : "Shows the other tasks"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Uloženo jako šablona „%@“" : {
       "localizations" : {
@@ -18949,7 +19022,8 @@
             "value" : "Evening is coming and you're under half. You can still turn it around."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Večer v kině" : {
       "localizations" : {
@@ -20450,6 +20524,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "From Photos"
+          }
+        }
+      }
+    },
+    "Z kritických úkolů máš hotovo %lld z %lld. Pusť se do nich hned." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Critical tasks done: %lld of %lld. Get on them right now."
           }
         }
       }

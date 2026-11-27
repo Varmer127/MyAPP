@@ -108,47 +108,95 @@ extension TodayView {
         }
     }
 
+    /// One task as the full card, with every action it has.
+    func taskCard(_ task: TaskItem, now: Date) -> some View {
+        TaskCard(
+            task: task,
+            now: now,
+            warning: PatternDetectionService.warning(for: task, tasks: self.tasks, failures: failures, now: now),
+            onTap: {
+                if task.status == .pending, !task.isMissed(now) {
+                    editor = EditorRequest(task: task)
+                } else {
+                    detailTask = task
+                }
+            },
+            onDone: { confirmDone = task },
+            onFail: { giveUp(on: task, now: now) },
+            onFocus: {
+                if task.category == .gym {
+                    // The workout starts before the screen opens, so nothing on this screen
+                    // changes under the opening animation.
+                    _ = task.startFocusIfNeeded(in: context)
+                    gymTimerTask = task
+                } else {
+                    focusTask = task
+                }
+            },
+            onPartial: { partialTask = task },
+            onStop: { stopTask = task }
+        )
+        // A closed task shrinks away and the card settles into "Uzavřené".
+        .transition(.asymmetric(insertion: .scale(scale: 0.94).combined(with: .opacity),
+                                removal: .scale(scale: 0.9).combined(with: .opacity)))
+        .matchedTransitionSource(id: task.uid, in: zoom)
+        .contextMenu {
+            if task.canReopen(now: now) {
+                Button("Změnit rozhodnutí") { withAnimation { task.reopen() } }
+            }
+        }
+    }
+
+    /// Today's open tasks folded to one line each (variant C + D): a tap unfolds the full card, a swipe right
+    /// is "done", a swipe left is "won't make it". Only one task is unfolded at a time.
+    func compactSection(_ title: String, tasks: [TaskItem], now: Date) -> some View {
+        VStack(spacing: 8) {
+            SectionLabel(text: title)
+            ForEach(tasks) { task in
+                Group {
+                    if expandedTask == task.uid {
+                        taskCard(task, now: now)
+                            .overlay(alignment: .topTrailing) {
+                                Button {
+                                    Haptics.light()
+                                    withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { expandedTask = nil }
+                                } label: {
+                                    Image(systemName: "chevron.up")
+                                        .scaledFont(.caption, weight: .bold)
+                                        .foregroundStyle(Theme.textSecondary)
+                                        .frame(width: 44, height: 44)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(PillPressStyle())
+                                .accessibilityLabel("Sbalit")
+                            }
+                    } else {
+                        CompactTaskRow(
+                            task: task, now: now,
+                            hasWarning: PatternDetectionService.warning(for: task, tasks: self.tasks, failures: failures, now: now) != nil,
+                            onExpand: { withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { expandedTask = task.uid } },
+                            onDone: { confirmDone = task },
+                            onFail: { giveUp(on: task, now: now) })
+                        .contextMenu {
+                            if task.canReopen(now: now) {
+                                Button("Změnit rozhodnutí") { withAnimation { task.reopen() } }
+                            }
+                        }
+                    }
+                }
+                .transition(.asymmetric(insertion: .scale(scale: 0.96).combined(with: .opacity),
+                                        removal: .scale(scale: 0.9).combined(with: .opacity)))
+            }
+        }
+    }
+
     func section(_ title: String, color: Color = Theme.textSecondary, tasks: [TaskItem], now: Date) -> some View {
         VStack(spacing: 10) {
             if !title.isEmpty {
                 SectionLabel(text: title, color: color)
             }
             ForEach(tasks) { task in
-                TaskCard(
-                    task: task,
-                    now: now,
-                    warning: PatternDetectionService.warning(for: task, tasks: self.tasks, failures: failures, now: now),
-                    onTap: {
-                        if task.status == .pending, !task.isMissed(now) {
-                            editor = EditorRequest(task: task)
-                        } else {
-                            detailTask = task
-                        }
-                    },
-                    onDone: { confirmDone = task },
-                    onFail: { giveUp(on: task, now: now) },
-                    onFocus: {
-                        if task.category == .gym {
-                            // The workout starts before the screen opens, so nothing on this screen
-                            // changes under the opening animation.
-                            _ = task.startFocusIfNeeded(in: context)
-                            gymTimerTask = task
-                        } else {
-                            focusTask = task
-                        }
-                    },
-                    onPartial: { partialTask = task },
-                    onStop: { stopTask = task }
-                )
-                // A closed task shrinks away and the card settles into "Uzavřené".
-                .transition(.asymmetric(insertion: .scale(scale: 0.94).combined(with: .opacity),
-                                        removal: .scale(scale: 0.9).combined(with: .opacity)))
-                .matchedTransitionSource(id: task.uid, in: zoom)
-                .contextMenu {
-                    if task.canReopen(now: now) {
-                        Button("Změnit rozhodnutí") { withAnimation { task.reopen() } }
-                    }
-                }
+                taskCard(task, now: now)
             }
         }
     }

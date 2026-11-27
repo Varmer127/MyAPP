@@ -87,6 +87,7 @@ struct StatsView: View {
             .animation(.easeOut(duration: 0.25), value: period)
         }
         .screenBackground()
+        .statusBarBlur()
         .refreshesData()
         .toolbarBackground(Theme.background, for: .navigationBar)
     }

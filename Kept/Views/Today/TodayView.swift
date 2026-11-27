@@ -93,10 +93,11 @@ struct TodayView: View {
     /// The Dnes header is scrolled out of sight; a thin bar with the day's progress takes its place.
     @State var compactHeader = false
 
-    @State var upcomingExpanded = false
 
     /// The open task the user picked from the list to be the main one, with its "Splnil jsem" button.
     @State var pinnedNext: UUID?
+    /// The one today task unfolded from its compact row into the full card.
+    @State var expandedTask: UUID?
     /// Older open tasks of this week stay folded under the most recent day until asked for.
     @State var showsOlderUnresolved = false
 
@@ -502,12 +503,18 @@ struct TodayView: View {
             VStack(alignment: .leading, spacing: Theme.sectionSpacing) {
                 header(now: now, day: day)
                 todaysPromise(day, now: now)
+                // Today's tasks come right under the ring, before anything else asks for attention.
+                if !day.critical.isEmpty {
+                    compactSection(String(localized: "Kritické", bundle: .kept, locale: .kept), tasks: day.critical, now: now)
+                }
+                if !day.open.isEmpty {
+                    compactSection(String(localized: "Úkoly", bundle: .kept, locale: .kept), tasks: day.open, now: now)
+                }
+                // What was left open from earlier days comes right after today.
+                unresolvedSection(day, now: now)
                 FirstWeekCard(tasks: tasks, plans: plans, streak: day.streak,
                               onboardedAt: settingsList.first?.onboardedAt, onOpenWeek: openWeek)
                 SelfRewardToday(plans: plans)
-                if slipping {
-                    slippingBanner(day)
-                }
                 streakCard(day, now: now)
                 insuranceOffer(day, now: now)
                 comebackCard(day, now: now)
@@ -515,13 +522,6 @@ struct TodayView: View {
                 healthWorkoutCard(day)
                 if showsRealityCheckCard(day, now: now) {
                     realityCheckCard
-                }
-                unresolvedSection(day, now: now)
-                if !day.critical.isEmpty {
-                    section(String(localized: "Kritické", bundle: .kept, locale: .kept), tasks: day.critical, now: now)
-                }
-                if !day.open.isEmpty {
-                    section(String(localized: "Úkoly", bundle: .kept, locale: .kept), tasks: day.open, now: now)
                 }
                 if !day.weekIsCommitted {
                     uncommittedCard

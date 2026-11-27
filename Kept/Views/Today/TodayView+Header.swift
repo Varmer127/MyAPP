@@ -25,59 +25,47 @@ extension TodayView {
         .accessibilityLabel("Dnešní slib \(done) z \(total), série \(String.days(day.streak))")
     }
 
-    /// What else is still open today, under the next task. It unfolds, and touching one of the others makes it
-    /// the main task above (the one with "Splnil jsem"), while the main one takes its place in the list.
-    @ViewBuilder
+    /// What else is still open today, always in sight under the next task: one tap on a chip makes it the main task
+    /// above (the one with "Splnil jsem"), and the full cards follow right under this card.
     func upcoming(_ others: [TaskItem]) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Button {
-                Haptics.light()
-                withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { upcomingExpanded.toggle() }
-            } label: {
-                HStack(spacing: 6) {
-                    Text("a další \(others.count)")
-                        .scaledFont(.caption, weight: .semibold)
-                    Image(systemName: "chevron.down")
-                        .scaledFont(.caption, weight: .bold)
-                        .rotationEffect(.degrees(upcomingExpanded ? 180 : 0))
-                }
-                .foregroundStyle(Theme.textSecondary)
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityHint(upcomingExpanded ? "Skryje další úkoly" : "Ukáže další úkoly")
-            if upcomingExpanded {
-                ForEach(others) { task in
-                    Button {
-                        Haptics.light()
-                        withAnimation(.spring(response: 0.4, dampingFraction: 0.82)) { pinnedNext = task.uid }
-                    } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: task.icon)
-                                .scaledFont(.body)
-                                .foregroundStyle(Theme.textSecondary)
-                                .frame(width: 24)
-                            Text(task.title)
-                                .scaledFont(.body, weight: .semibold)
-                                .foregroundStyle(Theme.textPrimary)
-                                .lineLimit(1)
-                            Spacer(minLength: 0)
-                            Image(systemName: "arrow.up")
-                                .scaledFont(.caption, weight: .bold)
-                                .foregroundStyle(Theme.textTertiary)
+        VStack(alignment: .leading, spacing: 8) {
+            Text("DALŠÍ NA DNES · \(others.count)").labelStyle()
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(others) { task in
+                        Button {
+                            Haptics.light()
+                            withAnimation(.spring(response: 0.4, dampingFraction: 0.82)) { pinnedNext = task.uid }
+                        } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: task.icon)
+                                    .scaledFont(.body, weight: .semibold)
+                                    .foregroundStyle(task.priority == .critical ? Theme.orange : Theme.textPrimary)
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(task.title)
+                                        .scaledFont(.body, weight: .semibold)
+                                        .foregroundStyle(Theme.textPrimary)
+                                        .lineLimit(1)
+                                    Text(task.deadline.map { String(localized: "do \($0.timeText)", bundle: .kept, locale: .kept) }
+                                         ?? "\(task.plannedMinutes) min")
+                                        .scaledFont(.caption)
+                                        .foregroundStyle(Theme.textSecondary)
+                                }
+                            }
+                            .padding(.horizontal, 12)
+                            .frame(minHeight: 52)
+                            .background(Theme.cardRaised)
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.border, lineWidth: 1))
+                            .contentShape(RoundedRectangle(cornerRadius: 12))
                         }
-                        .padding(.horizontal, 10)
-                        .frame(minHeight: 44)
-                        .background(Theme.cardRaised)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
-                        .contentShape(Rectangle())
+                        .buttonStyle(PillPressStyle())
+                        .accessibilityHint("Udělá z něj hlavní úkol")
+                        .transition(.scale(scale: 0.9).combined(with: .opacity))
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityHint("Udělá z něj hlavní úkol")
-                    .transition(.opacity.combined(with: .move(edge: .top)))
                 }
             }
+            .scrollClipDisabled()
         }
     }
 
@@ -325,10 +313,7 @@ extension TodayView {
                 }
                 let others = open.filter { $0.uid != next?.uid }
                 if !others.isEmpty {
-                    // The row keeps its full tap height, but the card does not grow empty space under it.
                     upcoming(others)
-                        .padding(.top, -6)
-                        .padding(.bottom, upcomingExpanded ? 0 : -12)
                 }
             }
             .card()
@@ -338,6 +323,14 @@ extension TodayView {
                     .stroke(promiseFlash ?? .clear, lineWidth: 2)
                     .opacity(promiseFlash == nil ? 0 : 1)
                     .allowsHitTesting(false)
+            }
+            // The day slipping is a quiet red triangle in the corner of this card, not a card of its own:
+            // the numbers it is about are right here. A tap says what is wrong. Last, so nothing covers it.
+            .overlay(alignment: .topTrailing) {
+                if isSlipping(day, now: now) {
+                    SlippingBadge(message: slippingMessage(day))
+                        .padding(10)
+                }
             }
             .animation(.easeOut(duration: 0.3), value: done)
             .onChange(of: allDone) { old, new in

@@ -15,29 +15,13 @@ extension TodayView {
         return overdue >= Self.slippingCriticalCount || allCriticalGone || weakEvening
     }
 
-    /// One alarm on the screen, as a card with a way out, instead of a shouting headline.
-    func slippingBanner(_ day: TodaySnapshot) -> some View {
+    /// What the slipping triangle says when tapped: plain numbers and one next step.
+    func slippingMessage(_ day: TodaySnapshot) -> String {
         let critical = day.scored.filter { $0.scoringPriority == .critical && !$0.isRemoved }
         let doneCritical = critical.filter(\.isDone).count
-        return HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "exclamationmark.triangle.fill")
-                .scaledFont(.title, weight: .bold)
-                .foregroundStyle(Theme.red)
-                .symbolEffect(.pulse, options: .repeating)
-            VStack(alignment: .leading, spacing: 4) {
-                Text("DNEŠEK TI UTÍKÁ").labelStyle(Theme.red)
-                Text(critical.isEmpty
-                     ? String(localized: "Večer se blíží a máš pod polovinou. Pořád to můžeš otočit.", bundle: .kept, locale: .kept)
-                     : String(localized: "Kritické úkoly: \(doneCritical) z \(critical.count) hotovo. Pořád to můžeš otočit.", bundle: .kept, locale: .kept))
-                    .scaledFont(.heading, weight: .semibold)
-                    .foregroundStyle(Theme.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            Spacer(minLength: 0)
-        }
-        .card()
-        .overlay(RoundedRectangle(cornerRadius: Theme.radius).stroke(Theme.red.opacity(0.6), lineWidth: 1))
-        .accessibilityElement(children: .combine)
+        return critical.isEmpty
+            ? String(localized: "Dnes máš hotovo \(day.doneCount) z \(day.visible.count). Do půlnoci to ještě stihneš otočit.", bundle: .kept, locale: .kept)
+            : String(localized: "Z kritických úkolů máš hotovo \(doneCritical) z \(critical.count). Pusť se do nich hned.", bundle: .kept, locale: .kept)
     }
 
     /// The broken streak that is currently offered for buying back, if any.
@@ -331,5 +315,41 @@ extension TodayView {
         }
         .frame(maxWidth: .infinity)
         .card()
+    }
+}
+
+/// A pulsing red triangle for a day that is slipping. Tapping it shows the reason in a small bubble.
+struct SlippingBadge: View {
+    let message: String
+    @State private var showsMessage = false
+
+    var body: some View {
+        Button {
+            Haptics.warning()
+            showsMessage = true
+        } label: {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .scaledFont(.heading, weight: .bold)
+                .foregroundStyle(Theme.red)
+                .symbolEffect(.pulse, options: .repeating)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(PillPressStyle())
+        .accessibilityLabel(Text("Dnešek ti utíká"))
+        .accessibilityHint(Text(message))
+        .popover(isPresented: $showsMessage, arrowEdge: .top) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("DNEŠEK TI UTÍKÁ").labelStyle(Theme.red)
+                Text(message)
+                    .scaledFont(.body, weight: .semibold)
+                    .foregroundStyle(Theme.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(16)
+            .frame(width: 280, alignment: .leading)
+            .presentationCompactAdaptation(.popover)
+            .presentationBackground(Theme.card)
+        }
     }
 }

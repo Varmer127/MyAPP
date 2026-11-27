@@ -171,6 +171,7 @@ struct WeekView: View {
                 .padding(.bottom, 32)
             }
             .screenBackground()
+            .statusBarBlur()
             .refreshesData {
                 // The calendar is read again too.
                 calendarEvents = settingsList.first?.calendarEnabled == true
