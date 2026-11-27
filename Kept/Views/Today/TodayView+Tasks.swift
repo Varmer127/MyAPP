@@ -25,42 +25,90 @@ extension TodayView {
         let declined = declinedToday(now)
         let suggestions = visibleSuggestions(now: now)
         if !suggestions.isEmpty {
-            VStack(spacing: 10) {
-                SectionLabel(text: String(localized: "Kept doporučuje", bundle: .kept, locale: .kept))
-                ForEach(suggestions) { suggestion in
-                    VStack(alignment: .leading, spacing: 12) {
-                        VStack(alignment: .leading, spacing: 5) {
-                            Label(suggestion.category.suggestionTitle, systemImage: suggestion.category.icon)
-                                .scaledFont(.heading, weight: .semibold)
-                                .foregroundStyle(Theme.textPrimary)
-                            Text(suggestion.reason)
-                                .scaledFont(.caption)
-                                .foregroundStyle(suggestion.isUrgent ? Theme.orange : Theme.textSecondary)
-                            if let hint = suggestion.hint {
-                                Text(hint)
-                                    .scaledFont(.caption, weight: .semibold)
-                                    .foregroundStyle(Theme.textPrimary)
-                            }
-                            Text("+\(PointsService.perSuggestion) bodů za splnění")
-                                .scaledFont(.caption, weight: .semibold)
-                                .foregroundStyle(Theme.green)
-                        }
-                        HStack(spacing: 10) {
-                            Button("PŘIDAT NA DNES") {
-                                editor = EditorRequest(date: now, suggestion: suggestion.category)
-                            }
-                            .buttonStyle(SecondaryButtonStyle())
-                            Button("DNES NE") {
-                                let all = declined.union([suggestion.category.rawValue])
-                                withAnimation { declinedSuggestions = "\(now.daySeed):\(all.sorted().joined(separator: ","))" }
-                            }
-                            .buttonStyle(QuietButtonStyle())
-                        }
-                    }
-                    .card()
+            VStack(alignment: .leading, spacing: 8) {
+                // One quiet box: a line per suggestion, the points said once in the header.
+                HStack {
+                    SectionLabel(text: String(localized: "Do týdenních cílů", bundle: .kept, locale: .kept))
+                    Spacer()
+                    Text("+\(PointsService.perSuggestion) bodů za splnění")
+                        .scaledFont(.caption, weight: .semibold)
+                        .foregroundStyle(Theme.green)
                 }
+                VStack(spacing: 0) {
+                    ForEach(Array(suggestions.enumerated()), id: \.element.id) { index, suggestion in
+                        if index > 0 {
+                            Divider().overlay(Theme.border).padding(.leading, 54)
+                        }
+                        suggestionRow(suggestion, now: now) {
+                            Haptics.light()
+                            let all = declined.union([suggestion.category.rawValue])
+                            withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
+                                declinedSuggestions = "\(now.daySeed):\(all.sorted().joined(separator: ","))"
+                            }
+                        }
+                        .transition(.opacity.combined(with: .move(edge: .trailing)))
+                    }
+                }
+                .background(Theme.card)
+                .clipShape(RoundedRectangle(cornerRadius: Theme.radius))
+                .overlay(RoundedRectangle(cornerRadius: Theme.radius).stroke(Theme.border, lineWidth: 1))
             }
         }
+    }
+
+    /// Icon, name and a bar of the way to the weekly goal, then one round "+" to add it for today.
+    /// "Not today" sits in a long press and a swipe-free context menu, so the row stays calm.
+    private func suggestionRow(_ suggestion: Suggestion, now: Date, onDecline: @escaping () -> Void) -> some View {
+        let goal = suggestion.goal
+        let share = goal.target > 0 ? Double(goal.done) / Double(goal.target) : 0
+        let color = suggestion.isUrgent ? Theme.orange : Theme.green
+        return HStack(spacing: 12) {
+            Image(systemName: suggestion.category.icon)
+                .scaledFont(.heading)
+                .foregroundStyle(suggestion.isUrgent ? Theme.orange : Theme.textSecondary)
+                .frame(width: 30)
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(suggestion.hint.map { "\(suggestion.category.suggestionTitle) · \($0)" } ?? suggestion.category.suggestionTitle)
+                        .scaledFont(.body, weight: .semibold)
+                        .foregroundStyle(Theme.textPrimary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    Spacer(minLength: 6)
+                    Text("\(goal.done) / \(goal.target)")
+                        .scaledFont(.caption, weight: .semibold)
+                        .foregroundStyle(suggestion.isUrgent ? Theme.orange : Theme.textSecondary)
+                        .monospacedDigit()
+                }
+                ThinBar(value: share, color: color)
+                if suggestion.isUrgent {
+                    Text("Dnes, nebo týdenní cíl nesplníš")
+                        .scaledFont(.caption)
+                        .foregroundStyle(Theme.orange)
+                }
+            }
+            Button {
+                Haptics.light()
+                editor = EditorRequest(date: now, suggestion: suggestion.category)
+            } label: {
+                Image(systemName: "plus")
+                    .scaledFont(.body, weight: .bold)
+                    .foregroundStyle(Theme.onPrimary)
+                    .frame(width: 36, height: 36)
+                    .background(Circle().fill(Theme.textPrimary))
+                    .contentShape(Circle())
+            }
+            .buttonStyle(PillPressStyle())
+            .accessibilityLabel("Přidat na dnes")
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .contextMenu {
+            Button("Dnes ne", systemImage: "xmark", action: onDecline)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityAction(named: Text("Dnes ne"), onDecline)
     }
 
     /// What was left open, so it does not pile up: only this week (and yesterday, on a Monday). The most recent day

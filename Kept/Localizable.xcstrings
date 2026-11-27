@@ -766,6 +766,28 @@
         }
       }
     },
+    "%lld / %lld týdně · zbývá %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld a week · %@ left"
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "%lld / %lld · dnes, nebo cíl nesplníš" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld · today, or you'll miss the goal"
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
     "%lld dny" : {
       "extractionState" : "stale"
     },
@@ -1136,6 +1158,17 @@
           }
         }
       }
+    },
+    "+%lld bodů za každý" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%lld points each"
+          }
+        }
+      },
+      "extractionState" : "stale"
     },
     "+%lld bodů za splněnou sázku" : {
       "localizations" : {
@@ -3698,6 +3731,17 @@
             "value" : "NOT TODAY"
           }
         }
+      },
+      "extractionState" : "stale"
+    },
+    "Dnes ne" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not today"
+          }
+        }
       }
     },
     "Dnes nemáš nic v plánu." : {
@@ -3843,6 +3887,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Today · Week · Settings"
+          }
+        }
+      }
+    },
+    "Dnes, nebo týdenní cíl nesplníš" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today, or you'll miss your weekly goal"
           }
         }
       }
@@ -4103,6 +4157,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld to go to your first pass."
+          }
+        }
+      }
+    },
+    "Do týdenních cílů" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toward weekly goals"
           }
         }
       }
@@ -6746,7 +6810,8 @@
             "value" : "Kept suggests"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Kept hlídá, připomíná a počítá spolehlivost. Výmluvy si musíš obhájit." : {
       "localizations" : {
@@ -13805,6 +13870,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ADD FOR TODAY"
+          }
+        }
+      },
+      "extractionState" : "stale"
+    },
+    "Přidat na dnes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add for today"
           }
         }
       }
