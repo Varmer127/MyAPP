@@ -29,30 +29,34 @@ struct CompactTaskRow: View {
     }
 
     var body: some View {
-        ZStack {
-            // What a swipe uncovers: done on the left, "won't make it" on the right.
-            HStack {
-                if offset > 0 {
-                    Label("Splnil jsem", systemImage: "checkmark")
-                        .padding(.leading, 18)
-                    Spacer()
-                } else if offset < 0 {
-                    Spacer()
-                    Label("Nezvládnu", systemImage: "xmark")
-                        .padding(.trailing, 18)
+        // What a swipe uncovers sits only in the gap the row leaves behind, on that side, never above or below it.
+        row
+            .offset(x: offset)
+            .background(alignment: offset >= 0 ? .leading : .trailing) {
+                if offset != 0 {
+                    HStack(spacing: 6) {
+                        if offset > 0 {
+                            Image(systemName: "checkmark")
+                            Text("Splnil jsem")
+                        } else {
+                            Text("Nezvládnu")
+                            Image(systemName: "xmark")
+                        }
+                    }
+                    .scaledFont(.caption, weight: .bold)
+                    .lineLimit(1)
+                    .fixedSize()
+                    .foregroundStyle(Theme.onPrimary)
+                    .scaleEffect(passedThreshold ? 1.1 : 1)
+                    .padding(.horizontal, 12)
+                    // As wide as the gap plus the row's rounded corner it slides under, as tall as the row.
+                    .frame(width: max(0, abs(offset) + Theme.radius), alignment: offset > 0 ? .leading : .trailing)
+                    .frame(maxHeight: .infinity)
+                    .background(offset > 0 ? Theme.green : Theme.red)
+                    .clipShape(RoundedRectangle(cornerRadius: Theme.radius))
+                    .clipped()
                 }
             }
-            .scaledFont(.body, weight: .bold)
-            .foregroundStyle(Theme.onPrimary)
-            .scaleEffect(passedThreshold ? 1.08 : 1)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(offset >= 0 ? Theme.green : Theme.red)
-            .clipShape(RoundedRectangle(cornerRadius: Theme.radius))
-            .opacity(offset == 0 ? 0 : 1)
-
-            row
-                .offset(x: offset)
-        }
         .simultaneousGesture(swipe)
         .accessibilityElement(children: .combine)
         .accessibilityHint("Klepnutím se úkol rozbalí")
