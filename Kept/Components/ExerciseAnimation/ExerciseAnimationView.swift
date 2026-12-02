@@ -78,7 +78,7 @@ struct ExerciseAnimationView: View {
             }
             .buttonStyle(PillPressStyle())
             .popover(isPresented: $showsNote) {
-                Text("Animace je jen grafické znázornění pohybu. Nemusí ukazovat přesnou ani správnou techniku, proto ji neber jako radu, jak cvik provádět. Když si nejsi jistý, poraď se s trenérem, a když něco bolí, přestaň.")
+                Text("Animace je jen grafické znázornění pohybu. Nemusí ukazovat přesnou ani správnou techniku, proto ji neber jako radu, jak cvik provádět. Když si nejsi jistý, poraď se s trenérem.")
                     .scaledFont(.body)
                     .foregroundStyle(Theme.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)

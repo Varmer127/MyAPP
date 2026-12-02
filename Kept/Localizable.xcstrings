@@ -1718,12 +1718,12 @@
         }
       }
     },
-    "Animace je jen grafické znázornění pohybu. Nemusí ukazovat přesnou ani správnou techniku, proto ji neber jako radu, jak cvik provádět. Když si nejsi jistý, poraď se s trenérem, a když něco bolí, přestaň." : {
+    "Animace je jen grafické znázornění pohybu. Nemusí ukazovat přesnou ani správnou techniku, proto ji neber jako radu, jak cvik provádět. Když si nejsi jistý, poraď se s trenérem." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This animation is only a drawing of the movement. It may not show exact or correct technique, so don't take it as advice on how to do the exercise. If you're unsure, ask a coach, and if something hurts, stop."
+            "value" : "This animation is only a drawing of the movement. It may not show exact or correct technique, so don't take it as advice on how to do the exercise. If you're unsure, ask a coach."
           }
         }
       }
