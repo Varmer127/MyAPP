@@ -13,7 +13,8 @@ extension TaskItem {
                         Theme.orange)
             }
             return late ? (String(localized: "Splněno pozdě", bundle: .kept, locale: .kept), Theme.orange) : (String(localized: "Splněno včas", bundle: .kept, locale: .kept), Theme.green)
-        case .excused: return (String(localized: "Zrušeno za body · bez postihu", bundle: .kept, locale: .kept), Theme.textSecondary)
+        case .excused: return (excusedForBreak ? String(localized: "Pauza · dovolená nebo nemoc, bez postihu", bundle: .kept, locale: .kept)
+                                               : String(localized: "Zrušeno za body · bez postihu", bundle: .kept, locale: .kept), Theme.textSecondary)
         case .skipped: return (String(localized: "Přeskočeno", bundle: .kept, locale: .kept), Theme.red)
         case .failed: return (String(localized: "Nesplněno", bundle: .kept, locale: .kept), Theme.red)
         case .pending:

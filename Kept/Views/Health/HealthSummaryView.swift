@@ -214,7 +214,7 @@ struct HealthSummaryView: View {
     private func allWorkouts(_ summary: HealthService.Summary) -> [(date: Date, name: String, minutes: Int)] {
         let healthDays = Set(summary.workouts.map { $0.date.startOfDay })
         let kept = keptWorkouts
-            .map { (date: $0.completedAt ?? $0.scheduledDate, name: $0.title, minutes: $0.plannedMinutes) }
+            .map { (date: $0.completedAt ?? $0.scheduledDate, name: $0.title, minutes: $0.shownMinutes) }
             .filter { !healthDays.contains($0.date.startOfDay) }
         return (summary.workouts + kept).sorted { $0.date > $1.date }
     }

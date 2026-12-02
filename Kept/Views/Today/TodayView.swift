@@ -30,6 +30,8 @@ struct TodayView: View {
     @State var story: WeekStory?
 
     @AppStorage("storySeenWeek") var storySeenWeek = 0.0
+    /// Watched so a break started or ended anywhere shows here at once.
+    @AppStorage(BreakMode.storageKey) var breaksRaw = Data()
 
     @AppStorage("storySeenMonth") var storySeenMonth = 0.0
 
@@ -502,6 +504,10 @@ struct TodayView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: Theme.sectionSpacing) {
                 header(now: now, day: day)
+                // A holiday or illness break is the first thing to see: nothing below is asking for anything.
+                if !breaksRaw.isEmpty, let period = BreakMode.current(now: now), period.contains(now) {
+                    BreakCard(period: period)
+                }
                 todaysPromise(day, now: now)
                 // Today's tasks come right under the ring, before anything else asks for attention.
                 if !day.critical.isEmpty {

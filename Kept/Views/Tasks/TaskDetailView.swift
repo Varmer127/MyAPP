@@ -19,7 +19,7 @@ struct TaskDetailView: View {
                         Text(task.title)
                             .scaledFont(.title, weight: .bold)
                             .foregroundStyle(Theme.textPrimary)
-                        Text("\(task.category.title) · \(task.scheduledDate.longDayText) · \(task.plannedMinutes) min")
+                        Text("\(task.category.title) · \(task.scheduledDate.longDayText) · \(task.shownMinutes) min")
                             .scaledFont(.body)
                             .foregroundStyle(Theme.textSecondary)
                     }
@@ -70,7 +70,10 @@ struct TaskDetailView: View {
                         let pauses = finishedSessions.reduce(0) { $0 + $1.pauseCount }
                         TileRow {
                             MetricTile(value: "\(task.plannedMinutes) min", label: String(localized: "Plán", bundle: .kept, locale: .kept))
-                            MetricTile(value: FocusView.minutes(active), label: String(localized: "Soustředění", bundle: .kept, locale: .kept))
+                            // A workout's time is the training and the rests between sets, as the timer measured it.
+                            MetricTile(value: FocusView.minutes(task.category == .gym ? active + paused : active),
+                                       label: task.category == .gym ? String(localized: "Trénink", bundle: .kept, locale: .kept)
+                                                                    : String(localized: "Soustředění", bundle: .kept, locale: .kept))
                             MetricTile(value: FocusView.minutes(paused), label: String(localized: "Pauza \(pauses)×", bundle: .kept, locale: .kept))
                         }
                     }

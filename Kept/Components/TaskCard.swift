@@ -98,7 +98,8 @@ struct TaskCard: View {
         var items: [(String, Color)] = []
         switch task.status {
         case .completedLate: items.append((String(localized: "Pozdě", bundle: .kept, locale: .kept), Theme.orange))
-        case .excused: items.append((String(localized: "Zrušeno za body", bundle: .kept, locale: .kept), Theme.textSecondary))
+        case .excused: items.append((task.excusedForBreak ? String(localized: "Pauza", bundle: .kept, locale: .kept)
+                                                          : String(localized: "Zrušeno za body", bundle: .kept, locale: .kept), Theme.textSecondary))
         case .skipped: items.append((String(localized: "Přeskočeno", bundle: .kept, locale: .kept), Theme.red))
         case .failed: items.append((String(localized: "Nesplněno", bundle: .kept, locale: .kept), Theme.red))
         case .pending:
@@ -146,7 +147,7 @@ struct TaskCard: View {
     }
 
     private var metadata: String {
-        var parts = [task.category.title, "\(task.plannedMinutes) min"]
+        var parts = [task.category.title, "\(task.shownMinutes) min"]
         if let deadline = task.deadline {
             parts.append(String(localized: "Deadline \(deadline.timeText)", bundle: .kept, locale: .kept))
         }

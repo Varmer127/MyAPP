@@ -52,6 +52,9 @@ struct SettingsView: View {
 
     @State private var path: [Page] = []
     @State private var showsRegistration = false
+    @State private var showsBreak = false
+    /// Read again whenever the stored breaks change, so the section follows the sheet and the Today card.
+    @AppStorage(BreakMode.storageKey) private var breaksRaw = Data()
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -73,6 +76,7 @@ struct SettingsView: View {
                 appearanceSection
                 permissionSection
                 accountSection
+                breakSection
                 if let settings = settingsList.first {
                     Section {
                         ForEach(Page.allCases) { page in
@@ -103,6 +107,7 @@ struct SettingsView: View {
             .screenBackground()
             .statusBarBlur()
             .sheet(isPresented: $showsRegistration) { RegistrationView() }
+            .sheet(isPresented: $showsBreak) { BreakSheet() }
             .navigationTitle("Nastavení")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar(.hidden, for: .navigationBar)
@@ -118,6 +123,26 @@ struct SettingsView: View {
                 if note.object as? AppTab == .settings { path.removeAll() }
             }
         }
+    }
+
+    /// A holiday or illness break: on when one runs or is set, otherwise one tap to start it.
+    @ViewBuilder
+    private var breakSection: some View {
+        let _ = breaksRaw
+        Section {
+            if let period = BreakMode.current() {
+                BreakCard(period: period)
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+            } else {
+                Button { showsBreak = true } label: {
+                    Label("Dovolená nebo nemoc", systemImage: "beach.umbrella")
+                }
+            }
+        } footer: {
+            Text("Pauza zastaví sérii, aby nezhasla, a během ní ti Kept nic nepřipomíná.")
+        }
+        .listRowBackground(Theme.card)
     }
 
     /// Sign-in is optional; this is the one place in Settings where it is offered and managed.

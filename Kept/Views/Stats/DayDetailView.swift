@@ -125,7 +125,7 @@ struct DayDetailView: View {
     }
 
     private func meta(_ task: TaskItem) -> String {
-        var parts = [task.category.title, "\(task.plannedMinutes) min"]
+        var parts = [task.category.title, "\(task.shownMinutes) min"]
         if let deadline = task.deadline { parts.append(String(localized: "Deadline \(deadline.timeText)", bundle: .kept, locale: .kept)) }
         if let completedAt = task.completedAt, task.isDone { parts.append("hotovo \(completedAt.timeText)") }
         if task.isRecovery { parts.append("recovery") }

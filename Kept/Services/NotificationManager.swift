@@ -245,8 +245,9 @@ enum NotificationManager {
             ? streakReminders(settings: settings, tasks: tasks,
                               purchases: (try? context.fetch(FetchDescriptor<PointsPurchase>())) ?? [],
                               diary: (try? context.fetch(FetchDescriptor<DiaryEntry>())) ?? [], now: now)
-                .filter { $0.date > now } : []
-        var upcoming = planned.filter { $0.date > now }
+                .filter { $0.date > now && !BreakMode.contains($0.date) } : []
+        // During a holiday or illness break Kept stays quiet, streak reminders included.
+        var upcoming = planned.filter { $0.date > now && !BreakMode.contains($0.date) }
         // A day reminder that would land next to a task's own reminder is dropped: one of them is enough.
         let taskTimes = upcoming.filter { !$0.id.hasPrefix("nudge.") }.map(\.date)
         upcoming.removeAll { item in

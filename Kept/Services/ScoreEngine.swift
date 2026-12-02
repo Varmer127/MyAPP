@@ -109,7 +109,8 @@ enum ScoreEngine {
     /// Days that are left out of the streak: ones bought back with points, and planned rest days.
     static func repairedDays(_ tasks: [TaskItem]) -> Set<Date> {
         // Rest days planned in advance count the same way: they neither extend nor break the streak.
-        Set(tasks.compactMap(\.streakRepairDay)).union(RestDays.all)
+        // So do the days of a holiday or illness break.
+        Set(tasks.compactMap(\.streakRepairDay)).union(RestDays.all).union(BreakMode.days)
     }
 
     /// Consecutive days with productivity ≥ 80%. Days without tasks and days bought back with points

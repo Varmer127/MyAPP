@@ -2951,6 +2951,16 @@
         }
       }
     },
+    "Cvik %@ odebrán" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ removed"
+          }
+        }
+      }
+    },
     "Cvik s tímhle názvem už existuje." : {
       "localizations" : {
         "en" : {
@@ -3299,6 +3309,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deadline %@"
+          }
+        }
+      }
+    },
+    "Dej si pauzu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take a break."
           }
         }
       }
@@ -4071,6 +4091,16 @@
         }
       }
     },
+    "Do" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To"
+          }
+        }
+      }
+    },
     "do %@" : {
       "localizations" : {
         "en" : {
@@ -4097,6 +4127,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "until %@ · %lld min"
+          }
+        }
+      }
+    },
+    "Do %@. Série čeká." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Until %@. Your streak waits."
           }
         }
       }
@@ -4611,6 +4651,16 @@
         }
       }
     },
+    "Dovolená nebo nemoc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Holiday or illness"
+          }
+        }
+      }
+    },
     "Drsný" : {
       "localizations" : {
         "en" : {
@@ -4899,6 +4949,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reason"
+          }
+        }
+      }
+    },
+    "DŮVOD" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REASON"
           }
         }
       }
@@ -6360,6 +6420,16 @@
         }
       }
     },
+    "Jiný důvod" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other reason"
+          }
+        }
+      }
+    },
     "Jméno" : {
       "localizations" : {
         "en" : {
@@ -6708,6 +6778,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "When"
+          }
+        }
+      }
+    },
+    "KDY" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHEN"
           }
         }
       }
@@ -8294,6 +8374,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "For today: %@."
+          }
+        }
+      }
+    },
+    "Na dovolenou nebo když jsi nemocný. O sérii ani spolehlivost nepřijdeš." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For a holiday or when you're ill. You won't lose your streak or your reliability."
           }
         }
       }
@@ -10497,12 +10587,32 @@
         }
       }
     },
+    "Od" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From"
+          }
+        }
+      }
+    },
     "Od %lld:00" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "From %lld:00"
+          }
+        }
+      }
+    },
+    "Od dneška se úkoly zase počítají a Kept ti zase bude připomínat." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From today your tasks count again and Kept reminds you again."
           }
         }
       }
@@ -11620,6 +11730,16 @@
         }
       }
     },
+    "Pauza" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Break"
+          }
+        }
+      }
+    },
     "Pauza %@, %@" : {
       "localizations" : {
         "en" : {
@@ -11660,12 +11780,62 @@
         }
       }
     },
+    "PAUZA OD %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BREAK FROM %@"
+          }
+        }
+      }
+    },
     "Pauza v tréninku" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rest between sets"
+          }
+        }
+      }
+    },
+    "Pauza zastaví sérii, aby nezhasla, a během ní ti Kept nic nepřipomíná." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A break freezes your streak so it doesn't go out, and Kept sends no reminders during it."
+          }
+        }
+      }
+    },
+    "PAUZA · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BREAK · %@"
+          }
+        }
+      }
+    },
+    "Pauza · dovolená nebo nemoc, bez postihu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Break · holiday or illness, no penalty"
+          }
+        }
+      }
+    },
+    "Pauzu můžeš kdykoli ukončit dřív." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can end the break early at any time."
           }
         }
       }
@@ -14707,6 +14877,16 @@
         }
       }
     },
+    "Rozcvička smazána" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warm-up deleted"
+          }
+        }
+      }
+    },
     "Rozcvičovací série" : {
       "localizations" : {
         "en" : {
@@ -16592,6 +16772,16 @@
         }
       }
     },
+    "Série se zastaví a nezhasne." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your streak freezes and won't go out."
+          }
+        }
+      }
+    },
     "SÉRIE SKONČILA" : {
       "localizations" : {
         "en" : {
@@ -16618,6 +16808,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The streak ended. Within 48 hours you can bring it back for %lld points per missed day, or start again."
+          }
+        }
+      }
+    },
+    "Série smazána" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set deleted"
           }
         }
       }
@@ -18253,6 +18453,26 @@
         }
       }
     },
+    "Ukončit pauzu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End break"
+          }
+        }
+      }
+    },
+    "Ukončit pauzu dnes?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End the break today?"
+          }
+        }
+      }
+    },
     "Ukončit trénink" : {
       "localizations" : {
         "en" : {
@@ -18520,6 +18740,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notifications"
+          }
+        }
+      }
+    },
+    "Upozornění během pauzy nepřijdou." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You won't get notifications during the break."
           }
         }
       }
@@ -19010,6 +19240,16 @@
         }
       }
     },
+    "V těch dnech nemáš žádné úkoly." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have no tasks on those days."
+          }
+        }
+      }
+    },
     "V ČEM SE ZA TEBE MLUVÍ" : {
       "localizations" : {
         "en" : {
@@ -19357,6 +19597,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "streak restore / day"
+          }
+        }
+      }
+    },
+    "VRÁTIT" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UNDO"
           }
         }
       }
@@ -20422,6 +20672,16 @@
         }
       }
     },
+    "Všechny cviky smazány" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All exercises deleted"
+          }
+        }
+      }
+    },
     "Všechny partie" : {
       "localizations" : {
         "en" : {
@@ -21080,6 +21340,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turn on Do Not Disturb"
+          }
+        }
+      }
+    },
+    "ZAPNOUT PAUZU · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "START BREAK · %@"
           }
         }
       }
@@ -22179,12 +22449,32 @@
         }
       }
     },
+    "Zrušit naplánovanou pauzu?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel the planned break?"
+          }
+        }
+      }
+    },
     "Zrušit odpočinkový den" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancel rest day"
+          }
+        }
+      }
+    },
+    "Zrušit pauzu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel break"
           }
         }
       }
@@ -22733,6 +23023,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "no reminders for tasks without a deadline"
+          }
+        }
+      }
+    },
+    "Úkoly v těch dnech se nebudou počítat: %lld." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasks on those days won't count: %lld."
           }
         }
       }
@@ -23667,6 +23967,9 @@
           }
         }
       }
+    },
+    "✓ %@" : {
+      "shouldTranslate" : false
     }
   },
   "version" : "1.0"

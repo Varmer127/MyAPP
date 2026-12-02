@@ -14,6 +14,8 @@ struct GymTimerView: View {
     @State private var savedTemplate = false
     @State private var confirmsStop = false
     @State private var confirmsClear = false
+    /// The last delete, kept for a few seconds so a slip of the finger can be taken back.
+    @State private var undo = GymUndo()
     @Query private var settingsList: [UserSettings]
     @Query private var tasks: [TaskItem]
     let task: TaskItem
@@ -57,6 +59,17 @@ struct GymTimerView: View {
             }
         }
         .sensoryFeedback(.success, trigger: record) { _, new in new != nil }
+        .overlay(alignment: .bottom) {
+            if let pending = undo.pending {
+                GymUndoToast(pending: pending,
+                             onUndo: { withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) { undo.restore(into: task, context: context) } },
+                             onTimeout: { withAnimation(.easeOut(duration: 0.3)) { undo.dismiss(pending.id) } })
+                    .id(pending.id)
+                    .padding(.bottom, 150)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .environment(undo)
         .confirmationDialog("Smazat všechny cviky?", isPresented: $confirmsClear, titleVisibility: .visible) {
             Button("Smazat všechny cviky", role: .destructive) { clearExercises() }
             Button("Nechat", role: .cancel) {}
@@ -232,7 +245,7 @@ struct GymTimerView: View {
                     }
                     ForEach(logs) { log in
                         ExerciseCard(log: log, history: history, onTick: { set in tick(set, of: log) },
-                                     onRemove: { remove(log) })
+                                     onRemove: { removeByUser(log) })
                             .transition(.asymmetric(insertion: .move(edge: .bottom).combined(with: .opacity),
                                                     removal: .move(edge: .leading).combined(with: .opacity)))
                     }
@@ -528,6 +541,7 @@ struct GymTimerView: View {
 
     /// Empties this workout's list: every exercise with its sets. The clock and the rests are untouched.
     private func clearExercises() {
+        undo.rememberExercises(task.exercises.sorted { $0.date < $1.date })
         withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) {
             for log in task.exercises {
                 context.delete(log)
@@ -536,6 +550,12 @@ struct GymTimerView: View {
         Haptics.success()
         savedTemplate = false
         Persistence.save(context)
+    }
+
+    /// Removes an exercise the user asked to remove; it can be brought back for a few seconds.
+    private func removeByUser(_ log: ExerciseLog) {
+        undo.rememberExercises([log])
+        remove(log)
     }
 
     private func remove(_ log: ExerciseLog) {
@@ -605,6 +625,7 @@ struct GymTimerView: View {
 /// One exercise of the live workout with its sets.
 private struct ExerciseCard: View {
     @Environment(\.modelContext) private var context
+    @Environment(GymUndo.self) private var undo
     @Bindable var log: ExerciseLog
     let history: [TaskItem]
     let onTick: (SetLog) -> Void
@@ -685,6 +706,7 @@ private struct ExerciseCard: View {
     }
 
     private func delete(_ set: SetLog) {
+        undo.rememberSet(set)
         withAnimation(.easeOut(duration: 0.2)) {
             context.delete(set)
         }

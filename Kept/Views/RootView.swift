@@ -55,8 +55,19 @@ struct RootView: View {
     private var committedCount: Int { plans.filter(\.isCommitted).count }
 
     /// The Week tab shows where this week stands: sealed, waiting for its seal, or planned but not sealed yet.
+    /// From Friday on, while next week is not sealed (or handed in), the Week tab lights up with a badge,
+    /// so planning never slips past Sunday unnoticed.
+    private var nextWeekNeedsPlan: Bool {
+        _ = clockTick
+        let now = Date.now
+        guard now.startOfDay >= now.weekStart.addingDays(4) else { return false }
+        let next = plans.first { $0.weekStart == now.weekStart.addingDays(7) }
+        return !(next?.isCommitted == true || next?.isSealing == true)
+    }
+
     private var weekTabSymbol: String {
         _ = clockTick
+        if nextWeekNeedsPlan { return "calendar.badge.exclamationmark" }
         let plan = plans.first { $0.weekStart == Date.now.weekStart }
         if plan?.isCommitted == true { return "checkmark.seal.fill" }
         if plan?.isSealing == true { return "calendar.badge.clock" }
@@ -151,6 +162,7 @@ struct RootView: View {
             WeekView(showsNextWeek: $weekShowsNext)
                 .modifier(TabSlide(offset: slide, opacity: fade))
                 .tabItem { Label("Týden", systemImage: weekTabSymbol) }
+                .badge(nextWeekNeedsPlan ? Text(verbatim: "!") : nil)
                 .tag(AppTab.week)
             if settings?.showsStatsTab != false {
                 StatsView()

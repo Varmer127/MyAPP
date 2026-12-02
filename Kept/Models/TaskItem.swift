@@ -57,6 +57,8 @@ final class TaskItem {
     var completionShare: Double = 1
     /// When this commitment was cancelled with a points pass.
     var redeemedAt: Date?
+    /// Not counted because it fell into a holiday or illness break (`BreakMode`), not because points were spent.
+    var excusedForBreak: Bool = false
     /// The task was added from one of the app's suggestions (earns bonus points when done).
     var fromSuggestion: Bool = false
     /// The day whose broken streak was bought back with points; that day no longer breaks the streak.
@@ -146,6 +148,23 @@ final class TaskItem {
         for session in focusSessions where !session.isFinished {
             session.finish(at: now)
         }
+    }
+
+    /// Minutes the timer actually measured: for a workout the training and the rests between sets,
+    /// for a focus the focused time. Stopped time ("Zastavit čas") never counts. Nil when no timer ran.
+    func trackedMinutes(at now: Date = .now) -> Int? {
+        guard !focusSessions.isEmpty else { return nil }
+        let seconds = focusSessions.reduce(0.0) { total, session in
+            total + session.active(at: now) + (category == .gym ? session.paused(at: now) : 0)
+        }
+        return Int((seconds / 60).rounded())
+    }
+
+    /// How long a workout took: what the timer measured once it ran, otherwise what was planned.
+    /// Plans and other tasks keep the planned length.
+    var shownMinutes: Int {
+        if category == .gym, let tracked = trackedMinutes(), tracked > 0 { return tracked }
+        return plannedMinutes
     }
 
     var dueDate: Date { deadline ?? scheduledDate.endOfDay }
