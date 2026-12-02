@@ -13,6 +13,18 @@ enum Theme {
     static let figureSkin = Color(dark: 0x1C1C1F, light: 0xEEEEF1)
     static let figureLine = Color(dark: 0x3C3C43, light: 0xC6C6CE)
 
+    /// The animated exercise figure: its body, the near arm drawn over the trunk, the limbs on the far side,
+    /// the shadow of the starting pose, the bars and plates, and the benches and machine pads.
+    static let animFigure = Color(dark: 0x6A6A73, light: 0xB4B4BE)
+    static let animArm = Color(dark: 0x4C4C54, light: 0xCACAD2)
+    static let animFar = Color(dark: 0x36363C, light: 0xDDDDE3)
+    static let animGhost = Color(dark: 0x222226, light: 0xEFEFF2)
+    static let animMetal = Color(dark: 0xC7C7CC, light: 0x55555D)
+    static let animPlate = Color(dark: 0x4A4A52, light: 0x8E8E98)
+    static let animProp = Color(dark: 0x2A2A2F, light: 0xDCDCE2)
+    /// The working muscles and the drawn path; a little lighter than `green` so it glows on the figure in the light appearance.
+    static let animGreen = Color(dark: 0x30D158, light: 0x1E9E47)
+
     static let textPrimary = Color(dark: 0xFFFFFF, light: 0x0A0A0A)
     /// Text or icon placed on a `textPrimary` or accent-coloured fill.
     static let onPrimary = Color(dark: 0x000000, light: 0xFFFFFF)

@@ -1708,6 +1708,26 @@
         }
       }
     },
+    "Animace" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animation"
+          }
+        }
+      }
+    },
+    "Animace je jen grafické znázornění pohybu. Nemusí ukazovat přesnou ani správnou techniku, proto ji neber jako radu, jak cvik provádět. Když si nejsi jistý, poraď se s trenérem, a když něco bolí, přestaň." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This animation is only a drawing of the movement. It may not show exact or correct technique, so don't take it as advice on how to do the exercise. If you're unsure, ask a coach, and if something hurts, stop."
+          }
+        }
+      }
+    },
     "Ano, splnil" : {
       "localizations" : {
         "en" : {
@@ -1884,6 +1904,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No password. We'll send you a code to sign in with. It works the same way on another phone."
+          }
+        }
+      }
+    },
+    "Bez houpání" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No swinging"
           }
         }
       }
@@ -2104,6 +2134,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hips (cm)"
+          }
+        }
+      }
+    },
+    "Brada nad osou" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chin over the bar"
           }
         }
       }
@@ -4211,6 +4251,16 @@
         }
       }
     },
+    "Do výšky ramen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To shoulder height"
+          }
+        }
+      }
+    },
     "DO ZAPEČETĚNÍ" : {
       "localizations" : {
         "en" : {
@@ -4631,6 +4681,16 @@
         }
       }
     },
+    "Dost hluboko" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deep enough"
+          }
+        }
+      }
+    },
     "Dotáhněte to spolu" : {
       "localizations" : {
         "en" : {
@@ -4687,6 +4747,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Type"
+          }
+        }
+      }
+    },
+    "Drž a dýchej" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold and breathe"
           }
         }
       }
@@ -5778,6 +5848,26 @@
         }
       }
     },
+    "Ilustrační animace" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Illustration only"
+          }
+        }
+      }
+    },
+    "Ilustrační animace cviku %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Illustrative animation of %@"
+          }
+        }
+      }
+    },
     "JAK CHCEŠ GYM ZAPISOVAT" : {
       "localizations" : {
         "en" : {
@@ -6306,6 +6396,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Only on this device"
+          }
+        }
+      }
+    },
+    "Jen zápěstí" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wrists only"
           }
         }
       }
@@ -7173,6 +7273,16 @@
         }
       }
     },
+    "Klepnutím animaci pozastavíš nebo spustíš." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to pause or play the animation."
+          }
+        }
+      }
+    },
     "Klepnutím na cvik opravíš váhu a opakování." : {
       "localizations" : {
         "en" : {
@@ -7705,12 +7815,42 @@
         }
       }
     },
+    "Loket u těla" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elbow at your side"
+          }
+        }
+      }
+    },
+    "Lokty vysoko" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elbows high"
+          }
+        }
+      }
+    },
     "loni ve stejnou dobu" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "same time last year"
+          }
+        }
+      }
+    },
+    "Lopatky k sobě" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shoulder blades together"
           }
         }
       }
@@ -8228,6 +8368,16 @@
         }
       }
     },
+    "Měkký dopad" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft landing"
+          }
+        }
+      }
+    },
     "Měl jsi %@ v řadě." : {
       "localizations" : {
         "en" : {
@@ -8498,6 +8648,16 @@
         }
       }
     },
+    "Na špičky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up on your toes"
+          }
+        }
+      }
+    },
     "nabitý" : {
       "localizations" : {
         "en" : {
@@ -8574,6 +8734,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Only Kept's maker sees reports. We'll get back to you within 24 hours, and the person never finds out who reported them."
+          }
+        }
+      }
+    },
+    "Nahoře propnout" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lock out at the top"
           }
         }
       }
@@ -11387,6 +11557,16 @@
         }
       }
     },
+    "Osa u hrudníku" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bar to your chest"
+          }
+        }
+      }
+    },
     "Oslovení" : {
       "localizations" : {
         "en" : {
@@ -11584,6 +11764,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Question of the day, mood and energy, three lines and gratitude. %lld points for each day with an entry."
+          }
+        }
+      }
+    },
+    "Otáčej trupem" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn from your trunk"
           }
         }
       }
@@ -11950,6 +12140,26 @@
         }
       }
     },
+    "Plný rozsah" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full range"
+          }
+        }
+      }
+    },
+    "Plynulé tempo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steady pace"
+          }
+        }
+      }
+    },
     "Plán" : {
       "localizations" : {
         "en" : {
@@ -12250,6 +12460,16 @@
         }
       }
     },
+    "Pohyb z boků" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drive from the hips"
+          }
+        }
+      }
+    },
     "POJISTIT SÉRII" : {
       "localizations" : {
         "en" : {
@@ -12406,6 +12626,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ADVANCED MODE"
+          }
+        }
+      }
+    },
+    "Pomalu zpátky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slow on the way back"
           }
         }
       }
@@ -13244,6 +13474,16 @@
         }
       }
     },
+    "Protáhni" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stretch"
+          }
+        }
+      }
+    },
     "PROČ JSI SELHAL?" : {
       "localizations" : {
         "en" : {
@@ -13540,6 +13780,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fri"
+          }
+        }
+      }
+    },
+    "Pánev nahoru" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hips up"
           }
         }
       }
@@ -14857,6 +15107,16 @@
         }
       }
     },
+    "Rovná záda" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flat back"
+          }
+        }
+      }
+    },
     "Rozbalí cíle týdne" : {
       "localizations" : {
         "en" : {
@@ -14866,6 +15126,27 @@
           }
         }
       }
+    },
+    "Rozbor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analysis"
+          }
+        }
+      }
+    },
+    "Rozbor zapnutý" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analysis on"
+          }
+        }
+      },
+      "extractionState" : "stale"
     },
     "Rozcvička" : {
       "localizations" : {
@@ -16406,6 +16687,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The cap is %@. %lld for a kept weekly commitment, %lld for a suggestion from the app done, %lld for a day in the diary, bonuses for streak milestones."
+          }
+        }
+      }
+    },
+    "Stáhni a podrž" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Squeeze and hold"
           }
         }
       }
@@ -18209,6 +18500,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Body weight"
+          }
+        }
+      }
+    },
+    "Tělo v jedné linii" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Body in one line"
           }
         }
       }
@@ -20343,6 +20644,16 @@
         }
       }
     },
+    "Výbušně" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explosive"
+          }
+        }
+      }
+    },
     "VÝCHOZÍ" : {
       "localizations" : {
         "en" : {
@@ -21064,6 +21375,16 @@
         }
       }
     },
+    "Zadní koleno k zemi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back knee down"
+          }
+        }
+      }
+    },
     "Zadní stehna" : {
       "localizations" : {
         "en" : {
@@ -21090,6 +21411,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Include the diary in the export"
+          }
+        }
+      }
+    },
+    "Zakulať trup" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round your trunk"
           }
         }
       }

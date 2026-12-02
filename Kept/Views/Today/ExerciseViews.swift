@@ -178,7 +178,11 @@ struct ExerciseDetailView: View {
                     }
                 }
                 if let catalog = info.catalog {
-                    ExerciseMotionPhotos(photo: catalog.photo)
+                    if let motion = ExerciseMotions.motion(for: catalog) {
+                        ExerciseAnimationView(exercise: catalog, motion: motion)
+                    } else {
+                        ExerciseMotionPhotos(photo: catalog.photo)
+                    }
                 }
                 if let custom = info.custom, let photo = CustomExerciseStore.shared.photo(of: custom) {
                     Image(uiImage: photo)
