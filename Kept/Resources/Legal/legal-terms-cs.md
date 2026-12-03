@@ -70,7 +70,7 @@ Nezákonný obsah nám může oznámit kdokoli, i bez účtu, na kontakt v čás
 
 ## 8. Zdraví a cvičení
 
-Popisy cviků, techniky a přehledy ze Zdraví jsou obecné informace, ne zdravotní rada. Cvičíš na vlastní odpovědnost. Pokud máš zdravotní potíže nebo pochybnosti, poraď se s lékařem.
+Popisy cviků, techniky, animace cviků a přehledy ze Zdraví jsou obecné informace, ne zdravotní rada. Animace cviků jsou jen grafické znázornění pohybu a nemusí ukazovat přesnou ani správnou techniku. Cvičíš na vlastní odpovědnost. Pokud máš zdravotní potíže nebo pochybnosti, poraď se s lékařem.
 
 Upozornění mají několik tónů a vybíráš si je v Nastavení. Tón Drsný používá hrubý jazyk.
 

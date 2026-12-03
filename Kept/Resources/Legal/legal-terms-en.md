@@ -70,7 +70,7 @@ Anyone, even without an account, can notify us of illegal content at the contact
 
 ## 8. Health and exercise
 
-Exercise descriptions, technique notes and Health overviews are general information, not medical advice. You exercise at your own risk. If you have health problems or are unsure, consult a doctor.
+Exercise descriptions, technique notes, exercise animations and Health overviews are general information, not medical advice. Exercise animations only illustrate the movement and may not show exact or correct technique. You exercise at your own risk. If you have health problems or are unsure, consult a doctor.
 
 Notifications come in several tones and you choose one in Settings. The Harsh tone ("Drsný") uses coarse language.
 
