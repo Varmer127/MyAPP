@@ -135,7 +135,7 @@ struct DayDetailView: View {
     /// Every piece of text the user wrote about this task, in the order it tells the story.
     private func notes(_ task: TaskItem) -> [(label: String, text: String)] {
         var notes: [(String, String)] = []
-        if let workout = task.workoutSummary { notes.append((String(localized: "Trénink", bundle: .kept, locale: .kept), workout)) }
+        if let weight = task.bodyWeightNote { notes.append((String(localized: "Váha", bundle: .kept, locale: .kept), weight)) }
         for exercise in task.exercises.sorted(by: { $0.name < $1.name }) {
             notes.append((exercise.name.exerciseShown, exercise.summary))
         }

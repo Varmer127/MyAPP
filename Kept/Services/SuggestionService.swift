@@ -17,8 +17,6 @@ struct Suggestion: Identifiable {
     let daysLeft: Int
     /// Skipping today makes the weekly target unreachable.
     let isUrgent: Bool
-    /// Extra advice, e.g. which gym workout is due.
-    let hint: String?
 
     var id: String { goal.id }
     var category: TaskCategory { goal.category }
@@ -53,7 +51,7 @@ enum SuggestionService {
 
     /// A category is suggested when its target is not covered by done + planned tasks,
     /// nothing in it is scheduled today, and the week's pace says it is due.
-    static func suggestions(tasks: [TaskItem], workoutPresets: [String], now: Date = .now,
+    static func suggestions(tasks: [TaskItem], now: Date = .now,
                             target: (TaskCategory) -> Int) -> [Suggestion] {
         let today = now.startOfDay
         let dayIndex = (Calendar.app.dateComponents([.day], from: now.weekStart, to: today).day ?? 0) + 1
@@ -72,20 +70,9 @@ enum SuggestionService {
                 let isUrgent = needed >= daysLeft
                 guard isUrgent || goal.done < expectedByToday else { return nil }
 
-                let hint = goal.category == .gym ? workoutHint(tasks: tasks, presets: workoutPresets) : nil
-                return (Suggestion(goal: goal, daysLeft: daysLeft, isUrgent: isUrgent, hint: hint),
+                return (Suggestion(goal: goal, daysLeft: daysLeft, isUrgent: isUrgent),
                         Double(needed) / Double(daysLeft))
             }
         return ranked.sorted { $0.pressure > $1.pressure }.prefix(maxShown).map(\.suggestion)
-    }
-
-    /// The preset that has gone longest without being trained.
-    private static func workoutHint(tasks: [TaskItem], presets: [String]) -> String? {
-        guard !presets.isEmpty else { return nil }
-        let logged = tasks.filter { $0.isDone && !$0.workoutType.isEmpty }
-        let lastTrained = Dictionary(grouping: logged, by: \.workoutType)
-            .mapValues { $0.map { $0.completedAt ?? $0.scheduledDate }.max() ?? .distantPast }
-        let next = presets.min { (lastTrained[$0] ?? .distantPast) < (lastTrained[$1] ?? .distantPast) }
-        return next.map { String(localized: "Na řadě: \($0)", bundle: .kept, locale: .kept) }
     }
 }

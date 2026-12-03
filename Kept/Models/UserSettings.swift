@@ -32,6 +32,7 @@ final class UserSettings {
     /// JSON-encoded `[TaskCategory.rawValue: Int]` overrides of the default weekly targets.
     var weeklyTargetsData: Data = Data()
     /// JSON-encoded `[String]` of gym workout presets. Empty data means "never edited".
+    /// No longer used (workout splits and their templates were removed); kept so stored data still opens.
     var workoutPresetsData: Data = Data()
     /// JSON-encoded `[String]` of gym exercise presets. Empty data means "never edited".
     var exercisePresetsData: Data = Data()
@@ -63,6 +64,7 @@ final class UserSettings {
     /// JSON-encoded `[String]`: the user's own activities, planned under "Ostatní".
     var customActivitiesData: Data = Data()
     /// JSON-encoded `[workout name: [exercise names]]`, the exercises a workout starts with.
+    /// No longer used (workout splits and their templates were removed); kept so stored data still opens.
     var workoutTemplatesData: Data = Data()
     /// When the first-launch guide was finished. Nil shows it.
     var onboardedAt: Date?
@@ -91,18 +93,6 @@ final class UserSettings {
         var list = enabledCategories.filter { $0 != category }
         if enabled { list.append(category) }
         enabledCategories = list
-    }
-
-    /// The exercises a workout starts with: the user's own list, else a ready-made one for its name.
-    func template(for workout: String) -> [String] {
-        let own = (try? JSONDecoder().decode([String: [String]].self, from: workoutTemplatesData)) ?? [:]
-        return own[workout] ?? ExerciseCatalog.defaultTemplate(for: workout)
-    }
-
-    func setTemplate(_ exercises: [String], for workout: String) {
-        var own = (try? JSONDecoder().decode([String: [String]].self, from: workoutTemplatesData)) ?? [:]
-        own[workout] = exercises
-        workoutTemplatesData = (try? JSONEncoder().encode(own)) ?? Data()
     }
 
     var customActivities: [String] {
@@ -135,7 +125,6 @@ final class UserSettings {
         }
     }
 
-    static let defaultWorkoutPresets = [String(localized: "Ruce a ramena", bundle: .kept, locale: .kept), String(localized: "Záda a prsa", bundle: .kept, locale: .kept), String(localized: "Nohy", bundle: .kept, locale: .kept)]
     static let defaultExercisePresets = ["Bench press", "Dřep", "Mrtvý tah", "Tlaky nad hlavu", "Shyby", "Přítahy v předklonu"]
 
     var restPresets: [RestPreset] {
@@ -182,14 +171,6 @@ final class UserSettings {
 
     func setWeeklyTarget(_ value: Int, for category: TaskCategory) {
         targetOverrides[category.rawValue] = value
-    }
-
-    var workoutPresets: [String] {
-        get {
-            guard !workoutPresetsData.isEmpty else { return UserSettings.defaultWorkoutPresets }
-            return (try? JSONDecoder().decode([String].self, from: workoutPresetsData)) ?? UserSettings.defaultWorkoutPresets
-        }
-        set { workoutPresetsData = (try? JSONEncoder().encode(newValue)) ?? Data() }
     }
 
     var grammar: GrammarGender {
@@ -289,14 +270,14 @@ enum GymMode: String, CaseIterable, Identifiable {
     var summary: String {
         switch self {
         case .simple: String(localized: "Stopky tréninku a pauzy. Zapíšeš, co jsi jel, a hotovo.", bundle: .kept, locale: .kept)
-        case .advanced: String(localized: "Cviky, série, váhy a opakování, rekordy, šablony a mapa svalů.", bundle: .kept, locale: .kept)
+        case .advanced: String(localized: "Cviky, série, váhy a opakování, rekordy a mapa svalů.", bundle: .kept, locale: .kept)
         }
     }
 
     var features: [String] {
         switch self {
         case .simple: [String(localized: "Stopky celého tréninku", bundle: .kept, locale: .kept), String(localized: "Odpočet pauzy jedním klepnutím", bundle: .kept, locale: .kept), String(localized: "Co jsi jel a počet tréninků týdně", bundle: .kept, locale: .kept)]
-        case .advanced: [String(localized: "Cviky série po sérii, s čísly z minula", bundle: .kept, locale: .kept), String(localized: "Knihovna cviků s mapou svalů", bundle: .kept, locale: .kept), String(localized: "Rekordy, síla v čase a týdenní mapa svalů", bundle: .kept, locale: .kept), String(localized: "Šablony tréninků a rozcvičky", bundle: .kept, locale: .kept)]
+        case .advanced: [String(localized: "Cviky série po sérii, s čísly z minula", bundle: .kept, locale: .kept), String(localized: "Knihovna cviků s mapou svalů", bundle: .kept, locale: .kept), String(localized: "Rekordy, síla v čase a týdenní mapa svalů", bundle: .kept, locale: .kept), String(localized: "Minulý trénink na jedno klepnutí a rozcvičky", bundle: .kept, locale: .kept)]
         }
     }
 }

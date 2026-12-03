@@ -12,7 +12,7 @@ enum GymActivityManager {
     static func sync(task: TaskItem, rest: RestPreset, now: Date = .now) {
         guard let session = task.activeFocusSession else { return end() }
         let restEnd = session.pausedSince.map { $0.addingTimeInterval(TimeInterval(rest.seconds)) }
-        let workout = task.workoutType.isEmpty ? task.title : task.workoutType
+        let workout = task.title
         // The clock outside the app counts up from a start moved by the time it stood still.
         let total = session.active(at: now) + session.paused(at: now)
         let startDate = now.addingTimeInterval(-total)

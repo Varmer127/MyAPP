@@ -105,7 +105,10 @@ final class TaskItem {
         originalPriorityRaw.flatMap(TaskPriority.init(rawValue:))
     }
 
-    /// "Nohy + břicho"
+    /// Body weight noted with a gym task, "82,5 kg".
+    var bodyWeightNote: String? { bodyWeight?.kilogramText }
+
+    /// "Nohy + břicho · 82,5 kg": older workouts recorded what was trained. Kept for the data export.
     var workoutSummary: String? {
         guard !workoutType.isEmpty else { return nil }
         var parts = [workoutAbs ? String(localized: "\(workoutType) + břicho", bundle: .kept, locale: .kept) : workoutType]

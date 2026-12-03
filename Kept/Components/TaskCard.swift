@@ -151,7 +151,7 @@ struct TaskCard: View {
         if let deadline = task.deadline {
             parts.append(String(localized: "Deadline \(deadline.timeText)", bundle: .kept, locale: .kept))
         }
-        if let workout = task.workoutSummary {
+        if let workout = task.bodyWeightNote {
             parts.append(workout)
         }
         return parts.joined(separator: " · ")

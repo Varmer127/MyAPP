@@ -510,7 +510,8 @@
             "value" : "%@ · %@, about %lld× a week"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "%@ · %lld min" : {
       "localizations" : {
@@ -586,6 +587,16 @@
     },
     "%@, %@. %@" : {
       "shouldTranslate" : false
+    },
+    "%@, asi %lld× týdně" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, about %2$lld× a week"
+          }
+        }
+      }
     },
     "%@, bez úkolů" : {
       "localizations" : {
@@ -1104,7 +1115,8 @@
             "value" : "%lld× out of %lld workouts"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "%lld× · klepni pro všechny" : {
       "localizations" : {
@@ -2277,7 +2289,8 @@
             "value" : "Full body every workout"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "celý den · %@" : {
       "localizations" : {
@@ -2577,7 +2590,8 @@
             "value" : "TODAY'S WORKOUT"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Co dnes stálo za to?" : {
       "localizations" : {
@@ -2637,7 +2651,8 @@
             "value" : "What I trained"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Co jsi dnes odkládal a proč?" : {
       "localizations" : {
@@ -2709,7 +2724,8 @@
             }
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Co jsi jel?" : {
       "localizations" : {
@@ -2719,7 +2735,8 @@
             "value" : "What did you train?"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Co nemáš ve spodní liště, otevřeš odtud." : {
       "localizations" : {
@@ -3061,6 +3078,16 @@
         }
       }
     },
+    "Cviky, série, váhy a opakování, rekordy a mapa svalů." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercises, sets, weights and reps, records and a muscle map."
+          }
+        }
+      }
+    },
     "Cviky, série, váhy a opakování, rekordy, šablony a mapa svalů." : {
       "localizations" : {
         "en" : {
@@ -3069,7 +3096,8 @@
             "value" : "Exercises, sets, weights and reps, records, templates and a muscle map."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Cíl" : {
       "localizations" : {
@@ -4991,7 +5019,8 @@
             "value" : "Earlier splits · %lld"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "DŮKAZ" : {
       "localizations" : {
@@ -5353,7 +5382,8 @@
             "value" : "Full body"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Furt meleš o tom, čeho chceš dosáhnout. Tak kde je ta práce? %@." : {
       "localizations" : {
@@ -5656,7 +5686,8 @@
             "value" : "Upper / Lower"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Horní polovina" : {
       "localizations" : {
@@ -5666,7 +5697,8 @@
             "value" : "Upper body"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Horní záda" : {
       "localizations" : {
@@ -5806,7 +5838,8 @@
             "value" : "Chest and triceps"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Hýždě" : {
       "localizations" : {
@@ -6096,7 +6129,8 @@
             "value" : "YOUR SPLIT"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Jaký zvyk ti dnes pomohl, a jaký uškodil?" : {
       "localizations" : {
@@ -6338,7 +6372,8 @@
             "value" : "I did abs too"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Jen deník, zbytek aplikace zůstane otevřený." : {
       "localizations" : {
@@ -7783,7 +7818,8 @@
             "value" : "Legs"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Lehký začátek. Hlavně se hýbat." : {
       "localizations" : {
@@ -8093,6 +8129,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Last time 80 kg × 8"
+          }
+        }
+      }
+    },
+    "Minulý trénink na jedno klepnutí a rozcvičky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last workout in one tap, and warm-ups"
           }
         }
       }
@@ -8646,7 +8692,8 @@
             "value" : "Up next: %@"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Na špičky" : {
       "localizations" : {
@@ -8686,7 +8733,8 @@
             "value" : "Offered when you log a workout. Abs are ticked separately for each workout."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "NAD PLÁN" : {
       "localizations" : {
@@ -9011,7 +9059,8 @@
             }
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Naposledy × %lld" : {
       "localizations" : {
@@ -9061,7 +9110,8 @@
             "value" : "E.g. Chest and triceps"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Např. kardio a mobilita" : {
       "localizations" : {
@@ -9071,7 +9121,8 @@
             "value" : "E.g. cardio and mobility"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Např. když dopiju kávu, začnu číst" : {
       "localizations" : {
@@ -9294,7 +9345,8 @@
             }
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "NAČÍTÁM…" : {
       "localizations" : {
@@ -9394,7 +9446,8 @@
             "value" : "OR IN YOUR OWN WORDS"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Nechat" : {
       "localizations" : {
@@ -10194,7 +10247,8 @@
             "value" : "Legs"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Normální" : {
       "localizations" : {
@@ -10564,7 +10618,8 @@
             "value" : "Workout name"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Název pauzy" : {
       "localizations" : {
@@ -10885,7 +10940,8 @@
             "value" : "Remove workout"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Odebrat z přátel" : {
       "localizations" : {
@@ -11836,7 +11892,8 @@
             "value" : "You set the workouts and exercises on offer in Gym → Settings."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Partie, cviky, pauzy" : {
       "localizations" : {
@@ -12528,7 +12585,8 @@
             "value" : "Name the workouts you rotate through the week."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Pojďme naplánovat tvůj první týden." : {
       "localizations" : {
@@ -13752,7 +13810,8 @@
             "value" : "Pull"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Push (tlaky)" : {
       "localizations" : {
@@ -13762,7 +13821,8 @@
             "value" : "Push"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "PÁ" : {
       "localizations" : {
@@ -14323,7 +14383,8 @@
             "value" : "Add workout"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Přidat přítele" : {
       "localizations" : {
@@ -14363,7 +14424,8 @@
             "value" : "Add workout"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Přidat vlastní aktivitu" : {
       "localizations" : {
@@ -15236,7 +15298,8 @@
             "value" : "Arms and shoulders"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Rychle" : {
       "localizations" : {
@@ -16257,7 +16320,8 @@
             "value" : "Lower body"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Spodní záda" : {
       "localizations" : {
@@ -17521,7 +17585,8 @@
             "value" : "Push, pull, legs"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Tmavý" : {
       "localizations" : {
@@ -17733,6 +17798,16 @@
         }
       }
     },
+    "Trénink · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workout · %@"
+          }
+        }
+      }
+    },
     "Tréninky a síla" : {
       "localizations" : {
         "en" : {
@@ -17751,7 +17826,8 @@
             "value" : "You name the workouts yourself"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Tréninky za %lld dní · %lld× · %lld h %lld min" : {
       "localizations" : {
@@ -17881,7 +17957,8 @@
             "value" : "Your workouts"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Tvoje vlastní slova" : {
       "localizations" : {
@@ -18893,7 +18970,8 @@
             "value" : "Saved as template “%@”"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Uloženo v %@" : {
       "localizations" : {
@@ -18953,7 +19031,8 @@
             "value" : "Save exercises as template “%@”"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "ULOŽIT DO DENÍČKU" : {
       "localizations" : {
@@ -19033,7 +19112,8 @@
             "value" : "It's saved as a new preset. You manage presets in the Gym section."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Upozornění" : {
       "localizations" : {
@@ -19325,7 +19405,8 @@
             }
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Už uzavřené úkoly tohoto týdne: %lld. Do závazku se nepočítají, jen do produktivity." : {
       "localizations" : {
@@ -19810,7 +19891,8 @@
             "value" : "Custom split"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "vlastní váha" : {
       "localizations" : {
@@ -19980,7 +20062,8 @@
             "value" : "Upper and lower body alternating"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Vsadil ses sám se sebou. Zeptám se tě, jestli jsi ji dodržel." : {
       "localizations" : {
@@ -21655,6 +21738,16 @@
         }
       }
     },
+    "Zapiš trénink" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log your workout"
+          }
+        }
+      }
+    },
     "Zapnout deník" : {
       "localizations" : {
         "en" : {
@@ -21856,7 +21949,8 @@
             "value" : "Not once yet"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Zatím je to jen návrh. Slibem se stane, až ho odešleš a zapečetí se." : {
       "localizations" : {
@@ -22988,7 +23082,8 @@
             "value" : "Back and biceps"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Záda a prsa" : {
       "localizations" : {
@@ -22998,7 +23093,8 @@
             "value" : "Back and chest"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Záložky" : {
       "localizations" : {
@@ -23917,7 +24013,8 @@
             "value" : "Workout templates and warm-ups"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Šedesát dní" : {
       "localizations" : {

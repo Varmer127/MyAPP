@@ -14,7 +14,6 @@ extension TodayView {
         let settings = settingsList.first
         return SuggestionService.suggestions(
             tasks: tasks,
-            workoutPresets: settings?.workoutPresets ?? UserSettings.defaultWorkoutPresets,
             now: now,
             target: { settings?.weeklyTarget(for: $0) ?? $0.defaultWeeklyTarget }
         ).filter { !declined.contains($0.category.rawValue) }
@@ -69,7 +68,7 @@ extension TodayView {
                 .frame(width: 30)
             VStack(alignment: .leading, spacing: 6) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(suggestion.hint.map { "\(suggestion.category.suggestionTitle) · \($0)" } ?? suggestion.category.suggestionTitle)
+                    Text(suggestion.category.suggestionTitle)
                         .scaledFont(.body, weight: .semibold)
                         .foregroundStyle(Theme.textPrimary)
                         .lineLimit(1)

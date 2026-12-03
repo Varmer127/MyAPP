@@ -279,20 +279,6 @@ enum ExerciseCatalog {
     static func muscles(of name: String) -> [Muscle] {
         named(name)?.muscles ?? []
     }
-
-    /// A ready-made list of exercises for a workout's name, used when no own template exists yet.
-    static func defaultTemplate(for workout: String) -> [String] {
-        let key = workout.activityKey
-        func has(_ words: String...) -> Bool { words.contains { key.contains($0.activityKey) } }
-        if has("push", "tlak") { return ["Bench press", "Tlaky nad hlavu", "Tlaky s jednoručkami na šikmé lavici", "Upažování", "Tricepsové stahování lanem"] }
-        if has("pull", "tah") { return ["Mrtvý tah", "Shyby", "Přítahy v předklonu", "Face pull", "Bicepsový zdvih s osou"] }
-        if has("legs", "nohy", "spodn") { return ["Dřep", "Rumunský mrtvý tah", "Leg press", "Zakopávání vleže", "Výpony ve stoje"] }
-        if has("horn", "upper") { return ["Bench press", "Přítahy v předklonu", "Tlaky nad hlavu", "Stahování kladky", "Bicepsový zdvih s jednoručkami", "Tricepsové stahování na kladce"] }
-        if has("full") { return ["Dřep", "Bench press", "Přítahy v předklonu", "Tlaky nad hlavu", "Plank"] }
-        if has("ruce", "ramena") { return ["Tlaky nad hlavu", "Upažování", "Bicepsový zdvih s osou", "Francouzský tlak", "Kladivové zdvihy"] }
-        if has("zada", "prsa") { return ["Bench press", "Tlaky s jednoručkami na šikmé lavici", "Shyby", "Přítahy v předklonu", "Přítahy kladky vsedě"] }
-        return []
-    }
 }
 
 extension CatalogExercise {

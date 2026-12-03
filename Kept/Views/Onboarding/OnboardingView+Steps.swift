@@ -226,15 +226,6 @@ extension OnboardingView {
                     note(String(localized: "Přepnout můžeš kdykoli v Nastavení gymu. Nic se tím nesmaže, data z pokročilého režimu jen zůstanou schovaná.", bundle: .kept, locale: .kept))
                 }
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("JAKÝ SPLIT JEDEŠ").labelStyle()
-                    ForEach(OnboardingDraft.Split.allCases) { split in
-                        option(split.title, split.summary, isOn: draft.split == split) {
-                            withAnimation { draft.split = split }
-                        }
-                    }
-                    if draft.split == .own { ownSplit }
-                }
-                VStack(alignment: .leading, spacing: 8) {
                     Text("KOLIKRÁT TÝDNĚ ZHRUBA").labelStyle()
                     stepper("\(draft.gymPerWeek)×", caption: String(localized: "ORIENTAČNĚ", bundle: .kept, locale: .kept),
                             minus: { withAnimation { draft.gymPerWeek = max(1, draft.gymPerWeek - 1) } },
@@ -266,54 +257,6 @@ extension OnboardingView {
                 note(String(localized: "Gym se nebude nabízet ani navrhovat. Zapnout ho můžeš kdykoli v Nastavení → Moje aktivity.", bundle: .kept, locale: .kept))
             }
         }
-    }
-
-    var ownSplit: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Tvoje tréninky").scaledFont(.body, weight: .bold).foregroundStyle(Theme.textPrimary)
-            note(String(localized: "Pojmenuj tréninky, které se v týdnu střídají.", bundle: .kept, locale: .kept))
-            ForEach(draft.ownWorkouts.indices, id: \.self) { index in
-                HStack(spacing: 8) {
-                    Text(String(UnicodeScalar(UInt8(65 + index))))
-                        .scaledFont(.caption, weight: .heavy)
-                        .foregroundStyle(Theme.textPrimary)
-                        .frame(width: 32, height: 32)
-                        .background(Theme.card)
-                        .clipShape(Circle())
-                    TextField("Např. Hrudník a triceps", text: $draft.ownWorkouts[index])
-                        .scaledFont(.body)
-                        .padding(.horizontal, 12)
-                        .frame(minHeight: 44)
-                        .background(Theme.card)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
-                    Button {
-                        withAnimation { _ = draft.ownWorkouts.remove(at: index) }
-                    } label: {
-                        Image(systemName: "minus.circle").foregroundStyle(Theme.red).frame(width: 44, height: 44)
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(draft.ownWorkouts.count <= 1)
-                    .accessibilityLabel("Odebrat trénink")
-                }
-                .swipeToDelete(String(localized: "Odebrat trénink", bundle: .kept, locale: .kept), isEnabled: draft.ownWorkouts.count > 1) {
-                    withAnimation { _ = draft.ownWorkouts.remove(at: index) }
-                }
-            }
-            if draft.ownWorkouts.count < 7 {
-                Button {
-                    withAnimation { draft.ownWorkouts.append("") }
-                } label: {
-                    Label("Přidat trénink", systemImage: "plus")
-                        .scaledFont(.body, weight: .bold)
-                        .foregroundStyle(Theme.textPrimary)
-                        .frame(minHeight: 44)
-                }
-                .buttonStyle(.plain)
-            }
-        }
-        .padding(14)
-        .background(Theme.cardRaised)
-        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
     var health: some View {
@@ -605,16 +548,13 @@ extension OnboardingView {
     }
 
     var summary: some View {
-        let split = draft.split == .own
-            ? (draft.ownWorkouts.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }.joined(separator: " / "))
-            : draft.split.title
         let tabNames = tabOptions.filter { draft.tabs.contains($0.tab) }.map(\.title)
         let rows: [(String, String)] = [
             (String(localized: "Vzhled", bundle: .kept, locale: .kept), (AppAppearance(rawValue: appearanceRaw) ?? .dark).title),
             (String(localized: "Oslovení", bundle: .kept, locale: .kept), draft.addressName.trimmingCharacters(in: .whitespaces).isEmpty ? String(localized: "bez jména", bundle: .kept, locale: .kept) : draft.addressName),
             (String(localized: "Aktivity", bundle: .kept, locale: .kept), draft.activityNames.joined(separator: ", ")),
             (String(localized: "Minimum", bundle: .kept, locale: .kept), draft.minimum == 0 ? String(localized: "bez minima", bundle: .kept, locale: .kept) : String(localized: "\(draft.minimum) týdně", bundle: .kept, locale: .kept)),
-            (String(localized: "Gym", bundle: .kept, locale: .kept), draft.doesGym ? String(localized: "\(draft.gymMode.title) · \(split), asi \(draft.gymPerWeek)× týdně", bundle: .kept, locale: .kept) : String(localized: "ne", bundle: .kept, locale: .kept)),
+            (String(localized: "Gym", bundle: .kept, locale: .kept), draft.doesGym ? String(localized: "\(draft.gymMode.title), asi \(draft.gymPerWeek)× týdně", bundle: .kept, locale: .kept) : String(localized: "ne", bundle: .kept, locale: .kept)),
             (String(localized: "Zdraví", bundle: .kept, locale: .kept), draft.health ? "propojeno" : String(localized: "později", bundle: .kept, locale: .kept)),
             (String(localized: "Deník", bundle: .kept, locale: .kept), draft.diary ? (draft.diaryLock ? String(localized: "zapnutý, zamčený", bundle: .kept, locale: .kept) : String(localized: "zapnutý", bundle: .kept, locale: .kept)) : String(localized: "vypnutý", bundle: .kept, locale: .kept)),
             (String(localized: "Zámek aplikace", bundle: .kept, locale: .kept), draft.appLock ? String(localized: "Face ID", bundle: .kept, locale: .kept) : String(localized: "bez zámku", bundle: .kept, locale: .kept)),

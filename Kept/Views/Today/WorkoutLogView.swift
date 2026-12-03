@@ -8,9 +8,6 @@ struct WorkoutLogView: View {
     @Query private var tasks: [TaskItem]
     let task: TaskItem
 
-    @State private var selection: String?
-    @State private var custom = ""
-    @State private var includesAbs = false
     @State private var weightText = ""
     @State private var proof = ProofDraft()
     @State private var exercises: [ExerciseDraft] = []
@@ -35,8 +32,6 @@ struct WorkoutLogView: View {
     }
 
     private var settings: UserSettings { UserSettings.current(in: context) }
-    private var customName: String { custom.trimmingCharacters(in: .whitespacesAndNewlines) }
-    private var workout: String? { customName.isEmpty ? selection : customName }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -45,31 +40,10 @@ struct WorkoutLogView: View {
                     VStack(alignment: .leading, spacing: 24) {
                         VStack(alignment: .leading, spacing: 8) {
                             Text("GYM").labelStyle()
-                            Text("Co jsi jel?")
+                            Text("Zapiš trénink")
                                 .scaledFont(.title, weight: .bold)
                                 .foregroundStyle(Theme.textPrimary)
-                            Text("Partie i cviky v nabídce si nastavíš podle sebe v sekci Gym → Nastavení.")
-                                .scaledFont(.caption)
-                                .foregroundStyle(Theme.textSecondary)
                         }
-                        VStack(spacing: 10) {
-                            ForEach(settings.workoutPresets, id: \.self) { preset in
-                                option(preset)
-                            }
-                        }
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("NEBO VLASTNÍMI SLOVY").labelStyle()
-                            TextField("Např. kardio a mobilita", text: $custom)
-                                .scaledFont(.body)
-                                .card()
-                            Text("Uloží se jako nová předvolba. Předvolby spravuješ v sekci Gym.")
-                                .scaledFont(.caption)
-                                .foregroundStyle(Theme.textTertiary)
-                        }
-                        Toggle("Jel jsem i břicho", isOn: $includesAbs)
-                            .tint(Theme.textSecondary)
-                            .scaledFont(.body, weight: .medium)
-                            .card()
                         VStack(alignment: .leading, spacing: 8) {
                             Text("DNEŠNÍ VÁHA (KG)").labelStyle()
                             TextField(lastWeight.map { "Minule \($0.kilogramText)" } ?? "Nepovinné", text: $weightText)
@@ -99,7 +73,7 @@ struct WorkoutLogView: View {
             VStack(spacing: 10) {
                 Button("ULOŽIT A SPLNIT", action: save)
                     .buttonStyle(PrimaryButtonStyle())
-                    .disabled(workout == nil || weightIsInvalid || exercises.contains { !$0.isValid } || (task.requiresProof && !proof.isValid))
+                    .disabled(weightIsInvalid || exercises.contains { !$0.isValid } || (task.requiresProof && !proof.isValid))
                 Button("ZRUŠIT") { dismiss() }
                     .buttonStyle(SecondaryButtonStyle())
             }
@@ -107,12 +81,6 @@ struct WorkoutLogView: View {
         }
         .screenBackground()
         .appAppearance()
-        .onAppear {
-            // The live workout already chose what was trained.
-            if selection == nil, !task.workoutType.isEmpty {
-                if settings.workoutPresets.contains(task.workoutType) { selection = task.workoutType } else { custom = task.workoutType }
-            }
-        }
         .task {
             // With Apple Health connected, today's weight and workout fill themselves in.
             guard settings.healthEnabled else { return }
@@ -175,37 +143,7 @@ struct WorkoutLogView: View {
         }
     }
 
-    private func option(_ preset: String) -> some View {
-        let isSelected = customName.isEmpty && selection == preset
-        return Button {
-            custom = ""
-            selection = preset
-        } label: {
-            HStack {
-                Text(preset)
-                    .scaledFont(.body, weight: .medium)
-                    .foregroundStyle(Theme.textPrimary)
-                Spacer()
-                if isSelected {
-                    Image(systemName: "checkmark").foregroundStyle(Theme.textPrimary)
-                }
-            }
-            .padding(16)
-            .background(isSelected ? Theme.cardRaised : Theme.card)
-            .clipShape(RoundedRectangle(cornerRadius: 12))
-            .overlay(RoundedRectangle(cornerRadius: 12)
-                .stroke(isSelected ? Theme.textPrimary.opacity(0.5) : Theme.border, lineWidth: 1))
-        }
-        .buttonStyle(.plain)
-    }
-
     private func save() {
-        guard let workout else { return }
-        if !customName.isEmpty, !settings.workoutPresets.contains(customName) {
-            settings.workoutPresets.append(customName)
-        }
-        task.workoutType = workout
-        task.workoutAbs = includesAbs
         task.bodyWeight = weight
         for draft in exercises {
             guard let weight = draft.weight else { continue }

@@ -5,12 +5,10 @@ import SwiftData
 /// the weekly target and the rest lengths between sets.
 struct GymSettingsView: View {
     @Query private var settingsList: [UserSettings]
-    @State private var newPreset = ""
     @State private var newExercise = ""
     @State private var newRestName = ""
     @State private var newRestSeconds = 120
     @State private var isAddingRest = false
-    @State private var isAddingPreset = false
     @State private var isAddingExercise = false
 
     var body: some View {
@@ -47,10 +45,6 @@ struct GymSettingsView: View {
                 .listRowBackground(Theme.card)
 
                 restSection(settings)
-                presetList(title: String(localized: "Co jsem jel", bundle: .kept, locale: .kept), addLabel: String(localized: "Přidat partii", bundle: .kept, locale: .kept), placeholder: String(localized: "Název partie", bundle: .kept, locale: .kept),
-                           text: $newPreset, isAdding: $isAddingPreset,
-                           footer: String(localized: "Nabízí se při zápisu tréninku. Břicho se zaškrtává zvlášť ke každému tréninku.", bundle: .kept, locale: .kept),
-                           items: Bindable(settings).workoutPresets)
                 if settings.gymMode == .advanced {
                     presetList(title: String(localized: "Cviky", bundle: .kept, locale: .kept), addLabel: String(localized: "Přidat cvik", bundle: .kept, locale: .kept), placeholder: String(localized: "Název cviku", bundle: .kept, locale: .kept),
                                text: $newExercise, isAdding: $isAddingExercise,

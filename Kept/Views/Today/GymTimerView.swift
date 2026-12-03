@@ -11,7 +11,6 @@ struct GymTimerView: View {
     @State private var selectedName = ""
     @State private var showsLibrary = false
     @State private var record: RecordBanner?
-    @State private var savedTemplate = false
     @State private var confirmsStop = false
     @State private var confirmsClear = false
     /// The last delete, kept for a few seconds so a slip of the finger can be taken back.
@@ -84,10 +83,6 @@ struct GymTimerView: View {
         }
         .onAppear {
             task.startFocusIfNeeded(in: context)
-            // The workout starts empty; the template is one tap away, never filled in on its own.
-            if task.workoutType.isEmpty, let first = settings?.workoutPresets.first {
-                pickWorkout(first, loadTemplate: false)
-            }
             // Coming back to a workout keeps the rest length it had on the lock screen.
             if selectedName.isEmpty, let seconds = WidgetSnapshot.load()?.gym?.restSeconds,
                let match = presets.first(where: { $0.seconds == seconds }) {
@@ -115,7 +110,6 @@ struct GymTimerView: View {
         .onChange(of: selectedName) { syncOutside() }
         .onChange(of: session?.pausedSince) { syncOutside() }
         .onChange(of: session?.heldSince) { syncOutside() }
-        .onChange(of: task.workoutType) { syncOutside() }
     }
 
     /// Keeps the stopwatch on the lock screen and in the widget in step with this screen.
@@ -171,7 +165,7 @@ struct GymTimerView: View {
                                 .scaledFont(.caption)
                                 .foregroundStyle(Theme.textSecondary)
                         } else {
-                            Text((task.workoutType.isEmpty ? task.title : task.workoutType).uppercased())
+                            Text(task.title.uppercased())
                                 .scaledFont(.heading, weight: .semibold)
                                 .tracking(1)
                                 .foregroundStyle(Theme.textPrimary)
@@ -239,7 +233,6 @@ struct GymTimerView: View {
             header(total: total, rest: rest)
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    workoutPicker
                     if logs.isEmpty {
                         emptyWorkout
                     }
@@ -248,25 +241,6 @@ struct GymTimerView: View {
                                      onRemove: { removeByUser(log) })
                             .transition(.asymmetric(insertion: .move(edge: .bottom).combined(with: .opacity),
                                                     removal: .move(edge: .leading).combined(with: .opacity)))
-                    }
-                    if !logs.isEmpty {
-                        Button {
-                            Haptics.light()
-                            showsLibrary = true
-                        } label: {
-                            Label("PŘIDAT CVIK", systemImage: "plus")
-                        }
-                        .buttonStyle(SecondaryButtonStyle())
-                    }
-                    if !logs.isEmpty, !task.workoutType.isEmpty {
-                        Button(savedTemplate ? "Uloženo jako šablona „\(task.workoutType)“" : "Uložit cviky jako šablonu „\(task.workoutType)“") {
-                            settings?.setTemplate(logs.map(\.name), for: task.workoutType)
-                            Persistence.save(context)
-                            withAnimation { savedTemplate = true }
-                        }
-                        .scaledFont(.caption, weight: .semibold)
-                        .foregroundStyle(savedTemplate ? Theme.green : Theme.textSecondary)
-                        .frame(maxWidth: .infinity, minHeight: 44)
                     }
                     if !logs.isEmpty {
                         Button {
@@ -310,6 +284,7 @@ struct GymTimerView: View {
                 holdButton
                     .padding(.leading, 6)
                 Spacer()
+                if !logs.isEmpty { addExerciseButton }
                 Button("Skrýt") { dismiss() }
                     .scaledFont(.body)
                     .foregroundStyle(Theme.textSecondary)
@@ -375,31 +350,28 @@ struct GymTimerView: View {
         .padding(.bottom, 8)
     }
 
-    private var workoutPicker: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("CO DNES JEDEŠ").labelStyle()
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(settings?.workoutPresets ?? [], id: \.self) { name in
-                        let isOn = task.workoutType == name
-                        Button {
-                            Haptics.light()
-                            withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) { pickWorkout(name, loadTemplate: false) }
-                        } label: {
-                            Text(name)
-                                .scaledFont(.body, weight: .semibold)
-                                .padding(.horizontal, 14)
-                                .frame(minHeight: 40)
-                                .foregroundStyle(isOn ? Theme.onPrimary : Theme.textPrimary)
-                                .background(isOn ? Theme.textPrimary : Theme.card)
-                                .clipShape(Capsule())
-                                .overlay(Capsule().stroke(Theme.border, lineWidth: 1))
-                        }
-                        .buttonStyle(PillPressStyle())
-                    }
-                }
+    /// Always in the fixed header, so a new exercise never needs scrolling to the bottom of a long workout.
+    private var addExerciseButton: some View {
+        Button {
+            Haptics.light()
+            showsLibrary = true
+        } label: {
+            ViewThatFits(in: .horizontal) {
+                Label("PŘIDAT CVIK", systemImage: "plus")
+                Label("CVIK", systemImage: "plus")
+                Image(systemName: "plus")
             }
+            .scaledFont(.caption, weight: .heavy)
+            .tracking(0.5)
+            .foregroundStyle(Theme.onPrimary)
+            .padding(.horizontal, 14)
+            .frame(minHeight: 40)
+            .background(Theme.textPrimary, in: Capsule())
+            .contentShape(Capsule())
         }
+        .buttonStyle(PillPressStyle())
+        .accessibilityLabel("Přidat cvik")
+        .transition(.scale.combined(with: .opacity))
     }
 
     /// A segmented control gets cramped beyond a few choices.
@@ -469,14 +441,12 @@ struct GymTimerView: View {
         .shadow(color: Theme.green.opacity(0.35), radius: 12, y: 4)
     }
 
-    /// A fresh workout: one big way to add the first exercise, and the saved template a tap away.
+    /// A fresh workout: one big way to add the first exercise. The library offers last workout's exercises at the top.
     private var emptyWorkout: some View {
-        let template = task.workoutType.isEmpty ? [] : (settings?.template(for: task.workoutType) ?? [])
-        return VStack(spacing: 12) {
+        VStack(spacing: 12) {
             Image(systemName: "dumbbell.fill")
                 .font(.system(size: 34, weight: .semibold))
                 .foregroundStyle(Theme.textSecondary)
-                .symbolEffect(.bounce, options: .nonRepeating, value: task.workoutType)
                 .frame(width: 72, height: 72)
                 .background(Theme.cardRaised, in: Circle())
             Text("Začni prvním cvikem")
@@ -489,17 +459,6 @@ struct GymTimerView: View {
                 Label("PŘIDAT CVIK", systemImage: "plus")
             }
             .buttonStyle(PrimaryButtonStyle())
-            if !template.isEmpty {
-                Button {
-                    Haptics.medium()
-                    withAnimation(.spring(response: 0.45, dampingFraction: 0.82)) {
-                        for exercise in template { add(exercise) }
-                    }
-                } label: {
-                    Label("Načíst šablonu „\(task.workoutType)“ · \(template.count) cviků", systemImage: "square.stack.3d.down.right")
-                }
-                .buttonStyle(SecondaryButtonStyle())
-            }
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
@@ -508,20 +467,6 @@ struct GymTimerView: View {
     }
 
     // MARK: Actions
-
-    /// Chooses what is trained today. With nothing done yet, the workout's exercises are loaded straight away.
-    private func pickWorkout(_ name: String, loadTemplate: Bool) {
-        task.workoutType = name
-        savedTemplate = false
-        defer { Persistence.save(context) }
-        guard loadTemplate else { return }
-        for log in logs where !log.setLogs.contains(where: \.isDone) {
-            remove(log)
-        }
-        for exercise in settings?.template(for: name) ?? [] {
-            add(exercise)
-        }
-    }
 
     /// Adds an exercise with last time's working sets ready to tick off, or three empty sets.
     /// The same exercise can go in twice, for example bench press at the start and again at the end.
@@ -548,7 +493,6 @@ struct GymTimerView: View {
             }
         }
         Haptics.success()
-        savedTemplate = false
         Persistence.save(context)
     }
 

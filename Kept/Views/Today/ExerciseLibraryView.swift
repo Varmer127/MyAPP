@@ -34,8 +34,7 @@ struct ExerciseLibraryView: View {
         var seen = Set<String>()
         let names = task.exercises.sorted { $0.date < $1.date }.map(\.name).filter { seen.insert($0.activityKey).inserted }
         guard !names.isEmpty else { return nil }
-        let type = task.workoutType.isEmpty ? String(localized: "Trénink", bundle: .kept, locale: .kept) : task.workoutType
-        return ("\(type) · \(latest.date.dayMonthText)", names)
+        return (String(localized: "Trénink · \(latest.date.dayMonthText)", bundle: .kept, locale: .kept), names)
     }
 
     private var matches: [CatalogExercise] {

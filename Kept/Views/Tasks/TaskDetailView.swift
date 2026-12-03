@@ -46,8 +46,8 @@ struct TaskDetailView: View {
                             }
                         }
                     }
-                    if let workout = task.workoutSummary {
-                        block(String(localized: "Trénink", bundle: .kept, locale: .kept)) { quote(workout) }
+                    if let weight = task.bodyWeightNote {
+                        block(String(localized: "Váha", bundle: .kept, locale: .kept)) { quote(weight) }
                     }
                     if !task.exercises.isEmpty {
                         block(String(localized: "Cviky", bundle: .kept, locale: .kept)) {
