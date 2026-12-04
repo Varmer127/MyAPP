@@ -39,6 +39,13 @@ enum PatternDetectionService {
         return String(localized: "Z posledních \(history.attempts) pokusů jsi \(history.failures) nesplnil. Dnes ten vzorec můžeš přerušit.", bundle: .kept, locale: .kept)
     }
 
+    /// The same warning in a few words, for a one-line row: "4 z 5 nesplněno".
+    static func shortWarning(for task: TaskItem, tasks: [TaskItem], failures: [FailureRecord], now: Date = .now) -> String? {
+        let history = history(of: task.title, tasks: tasks, failures: failures, now: now)
+        guard history.attempts >= minimumAttempts, history.failures >= minimumFailures else { return nil }
+        return String(localized: "\(history.failures) z \(history.attempts) nesplněno", bundle: .kept, locale: .kept)
+    }
+
     /// Plain-language observations about the given tasks (already limited to a period by the caller).
     static func insights(tasks: [TaskItem], failures: [FailureRecord], plans: [WeeklyPlan], now: Date = .now) -> [String] {
         let closed = tasks.filter { $0.isClosed(now) && !$0.isRecovery }

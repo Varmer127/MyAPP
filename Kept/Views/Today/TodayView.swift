@@ -101,7 +101,8 @@ struct TodayView: View {
     /// The one today task unfolded from its compact row into the full card.
     @State var expandedTask: UUID?
     /// Older open tasks of this week stay folded under the most recent day until asked for.
-    @State var showsOlderUnresolved = false
+    /// The earlier day whose open tasks are shown, when several days wait; nil is the most recent one.
+    @State var unresolvedDay: Date?
 
 
     /// Watched only so the screen is drawn again when a rest day is set or cleared.

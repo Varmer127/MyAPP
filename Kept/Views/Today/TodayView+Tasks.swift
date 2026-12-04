@@ -110,47 +110,79 @@ extension TodayView {
         .accessibilityAction(named: Text("Dnes ne"), onDecline)
     }
 
-    /// What was left open, so it does not pile up: only this week (and yesterday, on a Monday). The most recent day
-    /// shows in full, older days of the week fold under it. Anything older stays counted as a miss without an
-    /// explanation and simply stops asking.
+    /// What was left open, so it does not pile up: only this week (and yesterday, on a Monday). One day shows at a time;
+    /// with several days, small day chips switch between them (the most recent first). Anything older stays counted
+    /// as a miss without an explanation and simply stops asking.
     @ViewBuilder
     func unresolvedSection(_ day: TodaySnapshot, now: Date) -> some View {
         let since = min(now.weekStart, now.startOfDay.addingDays(-1))
         let recent = day.unresolved.filter { $0.scheduledDate >= since }
-        if let latestDay = recent.first?.scheduledDate {
-            let latest = recent.filter { $0.scheduledDate.isSameDay(as: latestDay) }
-            let older = recent.filter { !$0.scheduledDate.isSameDay(as: latestDay) }
-            VStack(spacing: 10) {
-                section(String(localized: "Uzavři, co zůstalo otevřené · \(recent.count)", bundle: .kept, locale: .kept),
-                        color: Theme.orange, tasks: latest, now: now)
-                if !older.isEmpty {
-                    Button {
-                        Haptics.light()
-                        withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) { showsOlderUnresolved.toggle() }
-                    } label: {
-                        HStack(spacing: 8) {
-                            Text(showsOlderUnresolved ? String(localized: "Skrýt starší", bundle: .kept, locale: .kept)
-                                 : String(localized: "Starší z tohoto týdne · \(older.count)", bundle: .kept, locale: .kept))
-                                .scaledFont(.body, weight: .semibold)
-                            Spacer()
-                            Image(systemName: "chevron.down")
-                                .scaledFont(.caption, weight: .bold)
-                                .rotationEffect(.degrees(showsOlderUnresolved ? 180 : 0))
+        let openDays = Array(Set(recent.map { $0.scheduledDate.startOfDay })).sorted(by: >)
+        if let latest = openDays.first {
+            let shown = unresolvedDay.flatMap { chosen in openDays.first { $0 == chosen } } ?? latest
+            let tasks = recent.filter { $0.scheduledDate.isSameDay(as: shown) }
+            VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                    SectionLabel(text: openDays.count > 1
+                                 ? String(localized: "Uzavři · \(recent.count)", bundle: .kept, locale: .kept)
+                                 : shown.howDidItGoQuestion + (recent.count > 1 ? " · \(recent.count)" : ""),
+                                 color: Theme.orange)
+                    if openDays.count > 1 {
+                        Spacer(minLength: 4)
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 6) {
+                                ForEach(openDays, id: \.self) { openDay in
+                                    dayChip(openDay, count: recent.filter { $0.scheduledDate.isSameDay(as: openDay) }.count,
+                                            isOn: openDay == shown)
+                                }
+                            }
                         }
-                        .foregroundStyle(Theme.textSecondary)
-                        .padding(.horizontal, 16)
-                        .frame(minHeight: 48)
-                        .background(Theme.card)
-                        .clipShape(RoundedRectangle(cornerRadius: Theme.radius))
-                        .overlay(RoundedRectangle(cornerRadius: Theme.radius).stroke(Theme.border, lineWidth: 1))
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(PillPressStyle())
-                    if showsOlderUnresolved {
-                        section("", tasks: older, now: now)
-                            .transition(.move(edge: .top).combined(with: .opacity))
+                        .fixedSize(horizontal: true, vertical: false)
                     }
                 }
+                unresolvedRows("", tasks: tasks, showsDay: false, now: now)
+                    .id(shown)
+                    .transition(.opacity.combined(with: .move(edge: .trailing)))
+            }
+            .sensoryFeedback(.selection, trigger: shown)
+        }
+    }
+
+    /// "St · 2": one day with open tasks; the chosen one is filled.
+    private func dayChip(_ day: Date, count: Int, isOn: Bool) -> some View {
+        Button {
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { unresolvedDay = day }
+        } label: {
+            Text("\(day.weekdayShortText.capitalizedFirst) · \(count)")
+                .scaledFont(.caption, weight: .bold)
+                .monospacedDigit()
+                .foregroundStyle(isOn ? Theme.onPrimary : Theme.textPrimary)
+                .padding(.horizontal, 10)
+                .frame(minHeight: 30)
+                .background(isOn ? Theme.orange : Theme.cardRaised, in: Capsule())
+                .contentShape(Capsule())
+        }
+        .buttonStyle(PillPressStyle())
+        .accessibilityLabel(day.longDayText)
+        .accessibilityValue(String(localized: "otevřené: \(count)", bundle: .kept, locale: .kept))
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+
+    /// Tasks of earlier days still waiting for an answer, one quiet line each with ✗ and ✓.
+    func unresolvedRows(_ title: String, tasks: [TaskItem], showsDay: Bool, now: Date) -> some View {
+        VStack(spacing: 8) {
+            if !title.isEmpty {
+                SectionLabel(text: title, color: Theme.orange)
+            }
+            ForEach(tasks) { task in
+                UnresolvedRow(task: task,
+                              pattern: PatternDetectionService.shortWarning(for: task, tasks: self.tasks, failures: failures, now: now),
+                              showsDay: showsDay,
+                              onOpen: { detailTask = task },
+                              onDone: { confirmDone = task },
+                              onFail: { giveUp(on: task, now: now) })
+                    .transition(.asymmetric(insertion: .scale(scale: 0.96).combined(with: .opacity),
+                                            removal: .move(edge: .trailing).combined(with: .opacity)))
             }
         }
     }
