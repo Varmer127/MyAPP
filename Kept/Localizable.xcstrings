@@ -6712,7 +6712,8 @@
             "value" : "Another exercise"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Jiný den" : {
       "localizations" : {
@@ -10140,6 +10141,16 @@
         }
       }
     },
+    "Nepovinné. Cviky vybereš z knihovny, u každého pak zapíšeš váhu, opakování a série." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional. Pick exercises from the library, then note the weight, reps and sets for each."
+          }
+        }
+      }
+    },
     "Nepovinné. Klepni na cvik a zapiš váhu, opakování a série. Předvolby upravíš v sekci Gym." : {
       "localizations" : {
         "en" : {
@@ -10148,7 +10159,8 @@
             "value" : "Optional. Tap an exercise and log the weight, reps and sets. Edit the presets in the Gym section."
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "Nepropojeno" : {
       "localizations" : {
@@ -14514,7 +14526,8 @@
             "value" : "ADD"
           }
         }
-      }
+      },
+      "extractionState" : "stale"
     },
     "PŘIDAT %lld×" : {
       "localizations" : {
@@ -14542,6 +14555,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add exercise"
+          }
+        }
+      }
+    },
+    "PŘIDAT CVIK Z KNIHOVNY" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ADD FROM THE LIBRARY"
           }
         }
       }
@@ -18180,6 +18203,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your points"
+          }
+        }
+      }
+    },
+    "Tvoje cviky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your exercises"
           }
         }
       }

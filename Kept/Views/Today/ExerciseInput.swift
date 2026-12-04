@@ -22,17 +22,27 @@ struct ExerciseDraft: Identifiable {
     var isValid: Bool { weight != nil }
 }
 
-/// Picks the exercises of a workout from presets and collects weight, reps and sets for each.
+/// Picks the exercises of a workout from the whole library (or last workout's, one tap each)
+/// and collects weight, reps and sets for each.
 struct ExerciseInput: View {
     @Binding var drafts: [ExerciseDraft]
     let tasks: [TaskItem]
     let settings: UserSettings
-    @State private var custom = ""
+    @State private var showsLibrary = false
 
     private static let repsRange = 1...50
     private static let setsRange = 1...12
 
-    private var customName: String { custom.trimmingCharacters(in: .whitespacesAndNewlines) }
+    /// The exercises of the most recent workout that has any, for adding with one tap; the old presets otherwise.
+    private var quickPicks: (title: String, names: [String]) {
+        let latest = tasks.filter { !$0.exercises.isEmpty }.max { $0.scheduledDate < $1.scheduledDate }
+        if let latest {
+            var seen = Set<String>()
+            let names = latest.exercises.sorted { $0.date < $1.date }.map(\.name).filter { seen.insert($0.activityKey).inserted }
+            return (String(localized: "Z minulého tréninku · \(latest.scheduledDate.dayMonthText)", bundle: .kept, locale: .kept), Array(names.prefix(10)))
+        }
+        return (String(localized: "Tvoje cviky", bundle: .kept, locale: .kept), settings.exercisePresets)
+    }
 
     private func lastLog(_ name: String) -> ExerciseLog? {
         tasks.flatMap(\.exercises).filter { $0.name == name }.max { $0.date < $1.date }
@@ -41,53 +51,56 @@ struct ExerciseInput: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("CVIKY").labelStyle()
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 104), spacing: 8)], spacing: 8) {
-                ForEach(settings.exercisePresets, id: \.self) { name in
-                    let isSelected = drafts.contains { $0.name == name }
-                    Button {
-                        toggle(name)
-                    } label: {
-                        Text(name.exerciseShown)
-                            .scaledFont(.caption, weight: .semibold)
-                            .foregroundStyle(isSelected ? Theme.onPrimary : Theme.textPrimary)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 11)
-                            .padding(.horizontal, 6)
-                            .background(isSelected ? Theme.textPrimary : Theme.card)
-                            .clipShape(RoundedRectangle(cornerRadius: 10))
-                            .overlay(RoundedRectangle(cornerRadius: 10).stroke(Theme.border, lineWidth: 1))
-                    }
-                    .buttonStyle(.plain)
-                }
+            Button {
+                Haptics.light()
+                showsLibrary = true
+            } label: {
+                Label("PŘIDAT CVIK Z KNIHOVNY", systemImage: "plus")
             }
-            HStack(spacing: 10) {
-                TextField("Jiný cvik", text: $custom)
-                    .scaledFont(.body)
-                    .card()
-                Button("PŘIDAT") {
-                    let name = customName
-                    if !settings.exercisePresets.contains(name) {
-                        settings.exercisePresets.append(name)
+            .buttonStyle(SecondaryButtonStyle())
+            let quick = quickPicks
+            if !quick.names.isEmpty {
+                Text(quick.title)
+                    .scaledFont(.caption)
+                    .foregroundStyle(Theme.textSecondary)
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 104), spacing: 8)], spacing: 8) {
+                    ForEach(quick.names, id: \.self) { name in
+                        let isSelected = drafts.contains { $0.name == name }
+                        Button {
+                            Haptics.light()
+                            withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { toggle(name) }
+                        } label: {
+                            Text(name.exerciseShown)
+                                .scaledFont(.caption, weight: .semibold)
+                                .foregroundStyle(isSelected ? Theme.onPrimary : Theme.textPrimary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 11)
+                                .padding(.horizontal, 6)
+                                .background(isSelected ? Theme.textPrimary : Theme.card)
+                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                                .overlay(RoundedRectangle(cornerRadius: 10).stroke(Theme.border, lineWidth: 1))
+                        }
+                        .buttonStyle(PillPressStyle())
                     }
-                    if !drafts.contains(where: { $0.name == name }) {
-                        toggle(name)
-                    }
-                    custom = ""
                 }
-                .buttonStyle(SecondaryButtonStyle())
-                .frame(width: 96)
-                .disabled(customName.isEmpty)
             }
             ForEach($drafts) { $draft in
                 row($draft)
+                    .transition(.asymmetric(insertion: .move(edge: .bottom).combined(with: .opacity), removal: .opacity))
             }
             Text(drafts.isEmpty
-                 ? "Nepovinné. Klepni na cvik a zapiš váhu, opakování a série. Předvolby upravíš v sekci Gym."
+                 ? "Nepovinné. Cviky vybereš z knihovny, u každého pak zapíšeš váhu, opakování a série."
                  : "Váhu nech prázdnou u cviků s vlastní vahou.")
                 .scaledFont(.caption)
                 .foregroundStyle(Theme.textTertiary)
+        }
+        .sheet(isPresented: $showsLibrary) {
+            ExerciseLibraryView(own: settings.exercisePresets) { name in
+                guard !drafts.contains(where: { $0.name == name }) else { return }
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.82)) { toggle(name) }
+            }
         }
     }
 
@@ -97,6 +110,7 @@ struct ExerciseInput: View {
                 Text(draft.wrappedValue.name.exerciseShown)
                     .scaledFont(.body, weight: .semibold)
                     .foregroundStyle(Theme.textPrimary)
+                ExerciseInfoButton(name: draft.wrappedValue.name)
                 Spacer()
                 Button {
                     toggle(draft.wrappedValue.name)
