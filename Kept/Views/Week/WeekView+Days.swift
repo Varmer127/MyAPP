@@ -2,11 +2,6 @@ import SwiftUI
 import SwiftData
 
 extension WeekView {
-    /// The sent week's goals in one tappable line.
-    var foldsSummary: Bool {
-        plan?.isCommitted == true && !goalsExpanded && (!goals.isEmpty || weeklyTotal != nil)
-    }
-
     var showsReviewLink: Bool { !showsNextWeek && plan?.tasks.isEmpty == false }
 
     var reviewLink: some View {
@@ -24,44 +19,131 @@ extension WeekView {
         .buttonStyle(.plain)
     }
 
-    var goalsSummaryRow: some View {
-        let met = goals.filter(\.isMet).count
-        return Button {
-            withAnimation { goalsExpanded = true }
-        } label: {
-            HStack(spacing: 10) {
-                Image(systemName: "target")
-                    .foregroundStyle(Theme.textPrimary)
-                if let total = weeklyTotal {
-                    Text("\(total.done) / \(total.minimum) aktivit")
-                        .scaledFont(.body, weight: .semibold)
-                        .foregroundStyle(Theme.textPrimary)
-                }
-                if !goals.isEmpty {
-                    Text("· cíle \(met) / \(goals.count)")
-                        .scaledFont(.body)
-                        .foregroundStyle(met == goals.count ? Theme.green : Theme.textSecondary)
-                }
-                Spacer()
-                Image(systemName: "chevron.down").foregroundStyle(Theme.textTertiary)
-            }
-            .padding(14)
-            .contentShape(Rectangle())
+    var isSealedOrSealing: Bool { plan?.isCommitted == true || plan?.isSealing == true }
+
+    func dayState(_ day: Date) -> WeekDayState {
+        let items = tasksOn(day).filter(\.countsInScores)
+        let now = Date.now
+        if items.isEmpty {
+            return RestDays.contains(day) || (isSealedOrSealing && tasksOn(day).isEmpty) ? .off : .empty
         }
-        .buttonStyle(.plain)
-        .accessibilityHint("Rozbalí cíle týdne")
+        if items.allSatisfy(\.isDone) { return .kept }
+        if day.endOfDay <= now { return .missed }
+        if day.isSameDay(as: now) { return .today }
+        return .pending
+    }
+
+    /// The ring with the week's score and the strip of days under it. Tapping either opens a day.
+    var weekHero: some View {
+        let states = days.map(dayState)
+        let week = plan?.committableTasks ?? []
+        let done = week.filter(\.isDone).count
+        let value: String
+        let caption: String
+        if week.isEmpty {
+            value = "0"
+            caption = String(localized: "Naplánuj si týden", bundle: .kept, locale: .kept)
+        } else if isSealedOrSealing {
+            value = "\(done)/\(week.count)"
+            caption = String(localized: "slibů splněno", bundle: .kept, locale: .kept)
+        } else {
+            value = "\(week.count)"
+            caption = String(localized: "v plánu, zatím bez závazku", bundle: .kept, locale: .kept)
+        }
+        let selectedIndex = days.firstIndex { $0.isSameDay(as: shownDay) }
+        return VStack(spacing: 18) {
+            WeekRing(states: states, selected: selectedIndex, value: value, caption: caption) { index in
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { selectedDay = days[index] }
+            }
+            .frame(maxWidth: .infinity)
+            WeekDayStrip(days: days, states: states, selected: shownDay) { selectedDay = $0 }
+        }
+        .padding(.top, 4)
+    }
+
+    static let planMenuKey = "planMenu"
+
+    /// One way in to every kind of planning, instead of three tiles.
+    var planMenu: some View {
+        let hasTasks = plan?.activeTasks.isEmpty == false
+        return Menu {
+            Button {
+                Haptics.light()
+                showsQuickPlan = true
+            } label: {
+                Label("Rychlé plánování", systemImage: "bolt.fill")
+                Text("Jedna aktivita na víc dní")
+            }
+            Button {
+                Haptics.light()
+                editor = EditorRequest(date: max(Date.now, weekStart))
+            } label: {
+                Label("Jeden úkol", systemImage: "plus")
+                Text("Čas, délka i deadline")
+            }
+            Button {
+                Haptics.light()
+                if planToCopy == nil { nothingToCopy = true } else { confirmsCopy = true }
+            } label: {
+                Label("Jako minule", systemImage: "doc.on.doc")
+                Text("Týden \(weekStart.addingDays(-7).weekNumber) znovu")
+            }
+            if !resettableTasks.isEmpty {
+                Divider()
+                Button(role: .destructive) {
+                    confirmsReset = true
+                } label: {
+                    Label("Začít plán znovu", systemImage: "arrow.counterclockwise")
+                }
+            }
+        } label: {
+            Label(hasTasks ? "PŘIDAT DO PLÁNU" : "NAPLÁNOVAT TÝDEN", systemImage: hasTasks ? "plus" : "calendar.badge.plus")
+                .scaledFont(.body, weight: .heavy)
+                .tracking(0.6)
+                .foregroundStyle(hasTasks ? Theme.textPrimary : Theme.onPrimary)
+                .frame(maxWidth: .infinity, minHeight: 50)
+                .background(hasTasks ? Theme.card : Theme.textPrimary, in: Capsule())
+                .overlay(Capsule().stroke(Theme.border, lineWidth: hasTasks ? 1 : 0))
+                .contentShape(Capsule())
+        }
+        .buttonStyle(PillPressStyle())
+        .flightFrame(WeekView.planMenuKey)
+    }
+
+    /// A small label beside the title: where the week stands with its seal.
+    @ViewBuilder
+    var statusChip: some View {
+        if plan?.isCommitted == true {
+            chip(String(localized: "Zapečetěno", bundle: .kept, locale: .kept), symbol: "checkmark.seal.fill", color: Theme.green)
+        } else if plan?.isSealing == true {
+            chip(String(localized: "Pečetí se", bundle: .kept, locale: .kept), symbol: "clock.fill", color: Theme.orange)
+        } else if Date.now < weekStart.addingDays(7) {
+            chip(String(localized: "Bez závazku", bundle: .kept, locale: .kept), symbol: "seal", color: Theme.orange)
+        }
+    }
+
+    private func chip(_ text: String, symbol: String, color: Color) -> some View {
+        Label(text, systemImage: symbol)
+            .scaledFont(.caption, weight: .bold)
+            .foregroundStyle(color)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(color.opacity(0.14), in: Capsule())
+            .fixedSize()
+            .transition(.scale.combined(with: .opacity))
     }
 
     var header: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack {
+            HStack(alignment: .center, spacing: 10) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("TÝDEN \(weekStart.weekNumber)").labelStyle()
                     Text("\(weekStart.dayMonthText) – \(weekStart.addingDays(6).dayMonthText)")
-                        .scaledFont(.title, weight: .bold)
+                        .scaledFont(.heading, weight: .bold)
                         .foregroundStyle(Theme.textPrimary)
                 }
                 Spacer()
+                statusChip
                 NotificationBell(circled: true)
             }
             LiquidSegmented(options: [(false, "Tento týden"), (true, "Příští týden")],
@@ -69,54 +151,40 @@ extension WeekView {
         }
     }
 
-    @ViewBuilder
-    var statusCard: some View {
-        if let plan, let committedAt = plan.committedAt {
-            VStack(alignment: .leading, spacing: 14) {
-                HStack(alignment: .top) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Label("ZAPEČETĚNO", systemImage: "checkmark.seal.fill").labelStyle(Theme.textPrimary)
+    /// The sealed week's details under the goals: how faithful the plan stayed, sharing, and the bet on yourself.
+    func sealedCard(_ plan: WeeklyPlan) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Label("ZAPEČETĚNO", systemImage: "checkmark.seal.fill").labelStyle(Theme.textPrimary)
+                    if let committedAt = plan.committedAt {
                         Text("Závazky: \(plan.committedTasks.count) · \(committedAt.stampText)")
-                            .scaledFont(.body)
+                            .scaledFont(.caption)
                             .foregroundStyle(Theme.textSecondary)
                     }
-                    Spacer()
-                    if let share = SealedWeekShare(plan: plan) {
-                        ShareLink(item: share, preview: SharePreview("Kept – týden \(share.weekNumber)",
-                                                                     image: Image(systemName: "checkmark.seal.fill"))) {
-                            Label("SDÍLET", systemImage: "square.and.arrow.up")
-                                .scaledFont(.caption, weight: .bold)
-                                .tracking(0.6)
-                                .foregroundStyle(Theme.textPrimary)
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 7)
-                                .background(Theme.cardRaised)
-                                .clipShape(Capsule())
-                        }
+                }
+                Spacer()
+                if let share = SealedWeekShare(plan: plan) {
+                    ShareLink(item: share, preview: SharePreview("Kept – týden \(share.weekNumber)",
+                                                                 image: Image(systemName: "checkmark.seal.fill"))) {
+                        Label("SDÍLET", systemImage: "square.and.arrow.up")
+                            .scaledFont(.caption, weight: .bold)
+                            .tracking(0.6)
+                            .foregroundStyle(Theme.textPrimary)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 7)
+                            .background(Theme.cardRaised)
+                            .clipShape(Capsule())
                     }
                 }
-                PerformanceBar(label: String(localized: "Dodržené sliby", bundle: .kept, locale: .kept), value: ScoreEngine.promisesKept(plan.tasks))
-                promisesNote(plan)
-                PerformanceBar(label: String(localized: "Věrnost plánu", bundle: .kept, locale: .kept), value: ScoreEngine.commitmentIntegrity(plan))
-                SelfRewardProgress(plan: plan)
             }
-            .card()
-            .transition(.scale(scale: 0.94).combined(with: .opacity))
-        } else if let plan, let sealDate = plan.sealDate, let submittedAt = plan.submittedAt {
-            SealingCard(plan: plan, submittedAt: submittedAt, sealDate: sealDate,
-                        minimum: settingsList.first?.minimumWeeklyTasks(forWeekStarting: plan.weekStart) ?? UserSettings.defaultMinimumWeeklyTasks)
-                .transition(.scale(scale: 0.94).combined(with: .opacity))
-        } else {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("BEZ ZÁVAZKU").labelStyle(Theme.orange)
-                Text(plan?.activeTasks.isEmpty == false
-                     ? "Zatím je to jen návrh. Slibem se stane, až ho odešleš a zapečetí se."
-                     : "Naplánuj si týden a pak odešli plánovač.")
-                    .scaledFont(.body)
-                    .foregroundStyle(Theme.textSecondary)
-            }
-            .card()
+            PerformanceBar(label: String(localized: "Dodržené sliby", bundle: .kept, locale: .kept), value: ScoreEngine.promisesKept(plan.tasks))
+            promisesNote(plan)
+            PerformanceBar(label: String(localized: "Věrnost plánu", bundle: .kept, locale: .kept), value: ScoreEngine.commitmentIntegrity(plan))
+            SelfRewardProgress(plan: plan)
         }
+        .card()
+        .transition(.scale(scale: 0.94).combined(with: .opacity))
     }
 
     /// What the percentage is made of, so "0 %" next to green days is never a puzzle: only closed promises count,
@@ -158,17 +226,25 @@ extension WeekView {
         .accessibilityLabel(isRest ? "Zrušit odpočinkový den" : "Označit jako odpočinkový den")
     }
 
+    /// The open day as one card: its name, rest-day and add buttons, calendar events and the tasks.
     func daySection(_ day: Date) -> some View {
         let tasks = tasksOn(day)
         let isPast = day.endOfDay <= Date.now
         let isToday = day.isSameDay(as: .now)
+        let isOff = dayState(day) == .off
 
-        return VStack(spacing: 8) {
-            HStack {
-                Text(day.longDayText.uppercased())
-                    .labelStyle(isToday ? Theme.textPrimary : Theme.textSecondary)
-                if RestDays.contains(day) {
-                    Label("Odpočinek", systemImage: "moon.zzz.fill")
+        return VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 2) {
+                    if isToday {
+                        Text("DNES").labelStyle(Theme.orange)
+                    }
+                    Text(day.longDayText.capitalizedFirst)
+                        .scaledFont(.body, weight: .bold)
+                        .foregroundStyle(Theme.textPrimary)
+                }
+                if isOff {
+                    Label("Volno", systemImage: "moon.zzz.fill")
                         .scaledFont(.caption, weight: .semibold)
                         .foregroundStyle(Theme.textSecondary)
                 }
@@ -176,16 +252,21 @@ extension WeekView {
                 if !isPast {
                     restDayButton(day)
                     Button {
+                        Haptics.light()
                         editor = EditorRequest(date: day)
                     } label: {
                         Image(systemName: "plus")
-                            .scaledFont(.body, weight: .semibold)
-                            .foregroundStyle(Theme.textSecondary)
-                            .frame(width: 32, height: 24)
-                            .accessibilityLabel("Přidat úkol na \(day.longDayText)")
+                            .scaledFont(.body, weight: .bold)
+                            .foregroundStyle(Theme.textPrimary)
+                            .frame(width: 34, height: 34)
+                            .background(Theme.cardRaised, in: Circle())
                     }
+                    .buttonStyle(PillPressStyle())
+                    .accessibilityLabel("Přidat úkol na \(day.longDayText)")
                 }
             }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
             let events = calendarEvents.filter { $0.start < day.endOfDay && $0.end > day.startOfDay }
             if !events.isEmpty {
                 VStack(alignment: .leading, spacing: 3) {
@@ -197,48 +278,48 @@ extension WeekView {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 14)
+                .padding(.bottom, 10)
             }
             if tasks.isEmpty {
-                if isPast {
-                    Text("Žádné závazky")
+                Divider().overlay(Theme.border)
+                if isPast || isOff {
+                    Text(isOff ? "Den volna, série nezhasne." : "Žádné závazky")
                         .scaledFont(.body)
                         .foregroundStyle(Theme.textTertiary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                        .padding(.horizontal, 14)
                 } else {
                     // An empty day invites the first task right where it would go.
                     Button {
+                        Haptics.light()
                         editor = EditorRequest(date: day)
                     } label: {
                         Label("Přidat úkol na tento den", systemImage: "plus")
                             .scaledFont(.body, weight: .semibold)
                             .foregroundStyle(Theme.textSecondary)
-                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
                             .padding(.horizontal, 14)
-                            .overlay(RoundedRectangle(cornerRadius: 12)
-                                .strokeBorder(Theme.textTertiary.opacity(0.5), style: StrokeStyle(lineWidth: 1, dash: [5, 4])))
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                 }
             } else {
-                VStack(spacing: 0) {
-                    ForEach(Array(tasks.enumerated()), id: \.element.id) { index, task in
-                        if index > 0 {
-                            Divider().overlay(Theme.border)
-                        }
-                        WeekTaskRow(task: task)
-                            .flightFrame(task.uid.uuidString)
-                            .contentShape(Rectangle())
-                            .onTapGesture {
-                                if task.status == .pending, !task.isMissed(.now) {
-                                    editor = EditorRequest(task: task)
-                                } else {
-                                    detailTask = task
-                                }
+                ForEach(tasks, id: \.id) { task in
+                    Divider().overlay(Theme.border)
+                    WeekTaskRow(task: task)
+                        .flightFrame(task.uid.uuidString)
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            if task.status == .pending, !task.isMissed(.now) {
+                                editor = EditorRequest(task: task)
+                            } else {
+                                detailTask = task
                             }
-                    }
+                        }
                 }
-                .card(padding: 0)
             }
         }
+        .card(padding: 0)
     }
 }

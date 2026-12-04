@@ -55,8 +55,6 @@ struct WeekView: View {
 
     @State var confirmsReset = false
 
-    @State var goalsExpanded = false
-
     /// The day opened under the grid. Nil means today in this week, or the first day of another week.
     @State var selectedDay: Date?
 
@@ -129,39 +127,26 @@ struct WeekView: View {
                                           usualMinimum: settings.minimumWeeklyTasks) { showsQuickPlan = true }
                             .transition(.scale(scale: 0.94).combined(with: .opacity))
                     }
-                    // An empty first week would say "plan your week" twice; the welcome card already does.
-                    if !showsFirstWeekCard || plan?.activeTasks.isEmpty == false {
-                        statusCard
+                    if let plan, let sealDate = plan.sealDate, let submittedAt = plan.submittedAt, !plan.isCommitted {
+                        SealingCard(plan: plan, submittedAt: submittedAt, sealDate: sealDate,
+                                    minimum: settingsList.first?.minimumWeeklyTasks(forWeekStarting: plan.weekStart) ?? UserSettings.defaultMinimumWeeklyTasks)
+                            .transition(.scale(scale: 0.94).combined(with: .opacity))
                     }
+                    weekHero
                     if Date.now < weekStart.addingDays(7), plan?.isCommitted != true, plan?.isSealing != true {
-                        PlanStartCard(previousWeek: weekStart.addingDays(-7).weekNumber,
-                                      onQuick: { showsQuickPlan = true },
-                                      onSingle: { editor = EditorRequest(date: max(Date.now, weekStart)) },
-                                      onCopy: { if planToCopy == nil { nothingToCopy = true } else { confirmsCopy = true } },
-                                      onReset: resettableTasks.isEmpty ? nil : { confirmsReset = true })
+                        planMenu
                     }
-                    WeekGrid(days: days, tasks: tasksOn, selected: shownDay) { selectedDay = $0 }
                     daySection(shownDay)
                         .id(shownDay)
                         .transition(.opacity)
-                    if foldsSummary {
-                        // Sealed: the goals and the review sit together in one card instead of two.
-                        VStack(spacing: 0) {
-                            goalsSummaryRow
-                            if showsReviewLink {
-                                Divider().overlay(Theme.border)
-                                reviewLink
-                            }
-                        }
-                        .card(padding: 0)
-                    } else {
-                        if !goals.isEmpty || weeklyTotal != nil {
-                            WeeklyGoalsCard(goals: goals, total: weeklyTotal)
-                                .onTapGesture { if plan?.isCommitted == true { withAnimation { goalsExpanded = false } } }
-                        }
-                        if showsReviewLink {
-                            reviewLink.card()
-                        }
+                    if !goals.isEmpty || weeklyTotal != nil {
+                        WeekGoalTiles(goals: goals, total: weeklyTotal)
+                    }
+                    if let plan, plan.isCommitted {
+                        sealedCard(plan)
+                    }
+                    if showsReviewLink {
+                        reviewLink.card(padding: 0)
                     }
                     if let plan, plan.isCommitted {
                         PlanChangesView(plan: plan)
@@ -264,7 +249,7 @@ struct WeekView: View {
         .alert("Naplánovat jako minulý týden?", isPresented: $confirmsCopy) {
             Button("Zkopírovat týden \(weekStart.addingDays(-7).weekNumber)") {
                 guard let planToCopy else { return }
-                if let tile = flightFrames.frames[PlanStartCard.copyTile] {
+                if let tile = flightFrames.frames[WeekView.planMenuKey] {
                     flightOrigin = CGPoint(x: tile.midX, y: tile.midY)
                 }
                 // Copy once the question has gone, so the icons fly over a clear screen.

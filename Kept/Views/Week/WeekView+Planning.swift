@@ -55,7 +55,7 @@ extension WeekView {
                 // A task on a day that is not open under the grid starts from its day in the grid.
                 let dayIndex = days.firstIndex { $0.isSameDay(as: task.scheduledDate) }
                 let row = flightFrames.frames[task.uid.uuidString]
-                    ?? dayIndex.flatMap { flightFrames.frames[WeekGrid.flightKey($0)] }
+                    ?? dayIndex.flatMap { flightFrames.frames[WeekDayStrip.flightKey($0)] }
                 let start = flightOrigin
                     ?? row.flatMap { screen.intersects($0) ? CGPoint(x: $0.minX + 34, y: $0.midY) : nil }
                     ?? fallback
