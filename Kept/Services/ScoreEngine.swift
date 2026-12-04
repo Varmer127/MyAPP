@@ -106,28 +106,53 @@ enum ScoreEngine {
 
     // MARK: Streak
 
-    /// Days that are left out of the streak: ones bought back with points, and planned rest days.
+    /// Days that are left out of the streak: ones bought back with points, planned rest days, the days of a holiday
+    /// or illness break, and the days off of a sealed weekly plan. They neither extend nor break it.
     static func repairedDays(_ tasks: [TaskItem]) -> Set<Date> {
-        // Rest days planned in advance count the same way: they neither extend nor break the streak.
-        // So do the days of a holiday or illness break.
-        Set(tasks.compactMap(\.streakRepairDay)).union(RestDays.all).union(BreakMode.days)
+        Set(tasks.compactMap(\.streakRepairDay))
+            .union(RestDays.all)
+            .union(BreakMode.days)
+            .union(EmptyDayRepairs.days)
+            .union(planDaysOff(tasks))
     }
 
-    /// Consecutive days with productivity ≥ 80%. Days without tasks and days bought back with points
-    /// neither extend nor break it.
+    /// Days of a sealed (or sealing) weekly plan with nothing chosen for them: planning the week left them free on purpose.
+    static func planDaysOff(_ tasks: [TaskItem]) -> Set<Date> {
+        let scheduled = Set(tasks.map { $0.scheduledDate.startOfDay })
+        var seen = Set<ObjectIdentifier>()
+        var days = Set<Date>()
+        for plan in tasks.compactMap(\.plan) where (plan.isCommitted || plan.isSealing) && seen.insert(ObjectIdentifier(plan)).inserted {
+            for offset in 0..<7 {
+                let day = plan.weekStart.addingDays(offset).startOfDay
+                if !scheduled.contains(day) { days.insert(day) }
+            }
+        }
+        return days
+    }
+
+    /// How one day counts for the streak. Nil leaves it out: a day off, a rest or break day, a bought-back day,
+    /// a day with only excused tasks, or today while it is still empty. A day that is over with nothing planned
+    /// outside a sealed weekly plan counts as 0, so it breaks the streak.
+    static func streakScore(_ day: Date, tasks: [TaskItem]?, skipped: Set<Date>, now: Date) -> Double? {
+        guard !skipped.contains(day) else { return nil }
+        guard let tasks, !tasks.isEmpty else { return day < now.startOfDay ? 0 : nil }
+        return productivity(tasks, now: now)
+    }
+
+    /// Consecutive days with productivity ≥ 80 %. An empty day breaks it unless the sealed weekly plan left it free.
     static func dayStreak(_ tasks: [TaskItem], now: Date = .now) -> Int {
         let byDay = Dictionary(grouping: tasks) { $0.scheduledDate.startOfDay }
-        let repaired = repairedDays(tasks)
+        let skipped = repairedDays(tasks)
         let today = now.startOfDay
         guard let earliest = byDay.keys.min() else { return 0 }
 
         var streak = 0
-        if let score = productivity(byDay[today] ?? [], now: now), score >= Config.streakThreshold {
+        if let score = streakScore(today, tasks: byDay[today], skipped: skipped, now: now), score >= Config.streakThreshold {
             streak += 1
         }
         var day = today.addingDays(-1)
         while day >= earliest {
-            if !repaired.contains(day), let score = productivity(byDay[day] ?? [], now: now) {
+            if let score = streakScore(day, tasks: byDay[day], skipped: skipped, now: now) {
                 guard score >= Config.streakThreshold else { break }
                 streak += 1
             }

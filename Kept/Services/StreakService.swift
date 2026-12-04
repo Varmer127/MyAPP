@@ -35,14 +35,14 @@ enum StreakService {
     /// Today is left out: it can still be saved, and a good today simply joins a repaired streak.
     static func broken(_ tasks: [TaskItem], now: Date = .now) -> Broken? {
         let byDay = Dictionary(grouping: tasks) { $0.scheduledDate.startOfDay }
-        let repaired = ScoreEngine.repairedDays(tasks)
+        let skipped = ScoreEngine.repairedDays(tasks)
         guard let earliest = byDay.keys.min() else { return nil }
 
         var failed: [Date] = []
         var length = 0
         var day = now.startOfDay.addingDays(-1)
         while day >= earliest {
-            if !repaired.contains(day), let score = ScoreEngine.productivity(byDay[day] ?? [], now: now) {
+            if let score = ScoreEngine.streakScore(day, tasks: byDay[day], skipped: skipped, now: now) {
                 if score >= ScoreEngine.Config.streakThreshold {
                     length += 1
                 } else if length == 0 {
@@ -60,9 +60,13 @@ enum StreakService {
     /// The first day from today on that breaks the streak if nothing more gets done.
     static func nextBreak(_ tasks: [TaskItem], now: Date = .now) -> Date? {
         let byDay = Dictionary(grouping: tasks) { $0.scheduledDate.startOfDay }
-        return (0..<lookAheadDays).map { now.startOfDay.addingDays($0) }.first { day in
-            guard !RestDays.contains(day) else { return false }
-            guard let score = ScoreEngine.productivity(byDay[day] ?? [], now: now) else { return false }
+        let skipped = ScoreEngine.repairedDays(tasks)
+        let today = now.startOfDay
+        return (0..<lookAheadDays).map { today.addingDays($0) }.first { day in
+            guard !skipped.contains(day) else { return false }
+            // Today with nothing planned breaks the streak tonight; a later empty day can still be planned.
+            guard let tasks = byDay[day], !tasks.isEmpty else { return day == today }
+            guard let score = ScoreEngine.productivity(tasks, now: now) else { return false }
             return score < ScoreEngine.Config.streakThreshold
         }
     }
@@ -83,12 +87,16 @@ enum StreakService {
     /// Every milestone with the day it was first reached, replayed from the whole history.
     static func milestones(_ tasks: [TaskItem], now: Date = .now) -> [Milestone] {
         let byDay = Dictionary(grouping: tasks) { $0.scheduledDate.startOfDay }
-        let repaired = ScoreEngine.repairedDays(tasks)
+        let skipped = ScoreEngine.repairedDays(tasks)
         let today = now.startOfDay
         var reached: [Int: Date] = [:]
         var run = 0
-        for day in byDay.keys.sorted() where day <= today && !repaired.contains(day) {
-            guard let score = ScoreEngine.productivity(byDay[day] ?? [], now: now) else { continue }
+        guard var day = byDay.keys.min() else {
+            return milestoneSteps.map { Milestone(days: $0.days, bonus: $0.bonus, reachedOn: nil) }
+        }
+        while day <= today {
+            defer { day = day.addingDays(1) }
+            guard let score = ScoreEngine.streakScore(day, tasks: byDay[day], skipped: skipped, now: now) else { continue }
             if score >= ScoreEngine.Config.streakThreshold {
                 run += 1
                 for step in milestoneSteps where step.days == run && reached[run] == nil {
@@ -112,9 +120,11 @@ enum StreakService {
             guard let index = waiting.firstIndex(where: { $0.date < day.endOfDay }) else { return }
             waiting.remove(at: index).usedOn = day
             // No `streakRepairedAt`: the day is covered by the insurance, not bought back for points.
-            for task in tasks where task.scheduledDate.startOfDay == day {
+            let onDay = tasks.filter { $0.scheduledDate.startOfDay == day }
+            for task in onDay {
                 task.streakRepairDay = day
             }
+            if onDay.isEmpty { EmptyDayRepairs.add(day, repairedAt: nil) }
         }
     }
 
@@ -124,6 +134,11 @@ enum StreakService {
         for task in tasks where days.contains(task.scheduledDate.startOfDay) {
             task.streakRepairDay = task.scheduledDate.startOfDay
             task.streakRepairedAt = now
+        }
+        // An empty day has no task to carry the mark.
+        let withTasks = Set(tasks.map { $0.scheduledDate.startOfDay })
+        for day in days where !withTasks.contains(day) {
+            EmptyDayRepairs.add(day, repairedAt: now)
         }
     }
 }

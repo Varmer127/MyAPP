@@ -66,6 +66,11 @@ enum PointsService {
                 events.append((repairedAt, -streakRepairCost))
             }
         }
+        for entry in EmptyDayRepairs.all {
+            if let repairedAt = entry.repairedAt {
+                events.append((repairedAt, -streakRepairCost))
+            }
+        }
         // Every earned bet on yourself pays once, when its week ends.
         var seenPlans = Set<PersistentIdentifier>()
         for plan in tasks.compactMap(\.plan) where seenPlans.insert(plan.persistentModelID).inserted {

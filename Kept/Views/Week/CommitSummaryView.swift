@@ -55,6 +55,12 @@ struct CommitSummaryView: View {
         return String(localized: "Naplánováno \(minutes / 60) h \(rest) min", bundle: .kept, locale: .kept)
     }
 
+    /// Days of this week with nothing at all on them: sealing makes them days off.
+    private var freeDays: [Date] {
+        let scheduled = Set(allTasks.map { $0.scheduledDate.startOfDay })
+        return (0..<7).map { plan.weekStart.addingDays($0).startOfDay }.filter { !scheduled.contains($0) }
+    }
+
     private var criticalCount: Int { tasks.filter { $0.priority == .critical }.count }
     /// Handing in has two steps: the plan, then the optional bet on yourself on its own screen.
     @State private var asksForBet = false
@@ -102,6 +108,16 @@ struct CommitSummaryView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("PŘEHLED PO DNECH").labelStyle()
                         WeekPlanTable(tasks: tasks, weekStart: plan.weekStart)
+                        if !freeDays.isEmpty {
+                            Label {
+                                Text("Volno: \(freeDays.map { $0.weekdayShortText.capitalizedFirst }.joined(separator: ", ")). Dny bez úkolů se po zapečetění označí jako volno a sérii nepřeruší.")
+                                    .fixedSize(horizontal: false, vertical: true)
+                            } icon: {
+                                Image(systemName: "moon.zzz.fill")
+                            }
+                            .scaledFont(.caption)
+                            .foregroundStyle(Theme.textSecondary)
+                        }
                     }
                     VStack(alignment: .leading, spacing: 4) {
                         Text("\(tasks.count)")

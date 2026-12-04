@@ -300,11 +300,13 @@ extension TodayView {
     /// An empty day invites the first promise instead of showing numbers that mean nothing yet.
     var emptyState: some View {
         VStack(spacing: 14) {
+            let isOff = ScoreEngine.repairedDays(tasks).contains(Date.now.startOfDay)
             EmptyStateArt(kind: .plan)
-            Text("Dnes nemáš nic v plánu.")
+            (isOff ? Text("Dnes máš volno.") : Text("Dnes nemáš nic v plánu."))
                 .scaledFont(.heading, weight: .bold)
                 .foregroundStyle(Theme.textPrimary)
-            Text("Den bez slibu nejde dodržet ani porušit. Přidej si jeden a začni.")
+            (isOff ? Text("Tenhle den je volný a série nezhasne. Když si přesto něco přidáš, počítá se jako běžný den.")
+                   : Text("Den bez slibu přeruší sérii. Přidej si jeden a plamínek poběží dál."))
                 .scaledFont(.body)
                 .foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.center)

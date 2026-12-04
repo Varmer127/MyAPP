@@ -155,10 +155,19 @@ enum StatisticsService {
         }
 
         let days = byDay.keys.sorted()
-        let repaired = ScoreEngine.repairedDays(tasks)
-        let strong = longestRun(days.filter { !repaired.contains($0) }) { (ScoreEngine.productivity(byDay[$0] ?? [], now: now) ?? 0) >= ScoreEngine.Config.streakThreshold }
+        let skipped = ScoreEngine.repairedDays(tasks)
+        var calendar: [Date] = []
+        if let first = days.first {
+            var day = first
+            while day <= now.startOfDay { calendar.append(day); day = day.addingDays(1) }
+        }
+        let counted = calendar.compactMap { day in
+            ScoreEngine.streakScore(day, tasks: byDay[day], skipped: skipped, now: now).map { (day: day, score: $0) }
+        }
+        let scores = Dictionary(uniqueKeysWithValues: counted.map { ($0.day, $0.score) })
+        let strong = longestRun(counted.map(\.day)) { (scores[$0] ?? 0) >= ScoreEngine.Config.streakThreshold }
         if strong > 0 {
-            records.append(Record(label: String(localized: "Nejdelší série dní nad 80 %", bundle: .kept, locale: .kept), value: String.days(strong), detail: String(localized: "Dny bez úkolů sérii nepřeruší", bundle: .kept, locale: .kept)))
+            records.append(Record(label: String(localized: "Nejdelší série dní nad 80 %", bundle: .kept, locale: .kept), value: String.days(strong), detail: String(localized: "Volné dny z plánu týdne sérii nepřeruší", bundle: .kept, locale: .kept)))
         }
         let perfect = longestRun(days) { (byDay[$0] ?? []).filter { !$0.isRecovery }.allSatisfy(\.isFullyDone) }
         if perfect > 0 {

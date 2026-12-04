@@ -1,8 +1,8 @@
 import Foundation
 
 /// Rest days planned in advance: a day the user decided to rest (an illness, a trip, a real break) neither
-/// extends nor breaks the streak, like a day with nothing planned. They are limited, so it stays a choice
-/// made ahead of time and not a way around a bad day.
+/// extends nor breaks the streak, like a day left free in a sealed weekly plan. They are limited, so it stays
+/// a choice made ahead of time and not a way around a bad day.
 enum RestDays {
     static let storageKey = "restDays"
     static let monthlyLimit = 2

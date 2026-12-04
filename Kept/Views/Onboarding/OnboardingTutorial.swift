@@ -653,7 +653,7 @@ private struct StreakDemo: View {
                     .accessibilityLabel(ok ? String(localized: "\(Self.names[index]): splněno", bundle: .kept, locale: .kept) : String(localized: "\(Self.names[index]): nesplněno", bundle: .kept, locale: .kept))
                 }
             }
-            Text("Klepnutím na den přepínáš, jestli vyšel. Den bez úkolů sérii nepřeruší.")
+            Text("Klepnutím na den přepínáš, jestli vyšel. Volný den z plánu týdne sérii nepřeruší, den bez plánu ano.")
                 .scaledFont(.caption)
                 .foregroundStyle(Theme.textSecondary)
             if days.last == false {

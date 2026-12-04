@@ -44,8 +44,22 @@ struct ScoringTests {
         #expect(ScoreEngine.dayStreak(tasks, now: Fixture.now) == 1)
     }
 
-    @Test func daysWithoutTasksNeitherExtendNorBreakTheStreak() {
-        let tasks = [Fixture.task(day: -3, done: true), Fixture.task(day: 0, done: true)]
+    /// An empty day that is over breaks the streak, unless a sealed weekly plan left it free.
+    @Test func anEmptyDayBreaksTheStreakUnlessThePlanLeftItFree() {
+        // Fixture.now is a Wednesday: Monday kept, Tuesday empty, today kept.
+        let tasks = [Fixture.task(day: -2, done: true), Fixture.task(day: 0, done: true)]
+        #expect(ScoreEngine.dayStreak(tasks, now: Fixture.now) == 1)
+
+        let plan = WeeklyPlan(weekStart: Fixture.now.weekStart)
+        plan.committedAt = Fixture.now.weekStart
+        for task in tasks { task.plan = plan }
+        #expect(ScoreEngine.planDaysOff(tasks).contains(Fixture.now.startOfDay.addingDays(-1)))
+        #expect(ScoreEngine.dayStreak(tasks, now: Fixture.now) == 2)
+    }
+
+    /// Today with nothing on it does not break the streak while the day is still running.
+    @Test func anEmptyTodayDoesNotBreakTheStreakYet() {
+        let tasks = Fixture.days(-2 ... -1)
         #expect(ScoreEngine.dayStreak(tasks, now: Fixture.now) == 2)
     }
 
